@@ -1,0 +1,16 @@
+# Ayrical RF Studio
+
+> Open-source fixed wireless RF planning software. A local CLI, Model Context Protocol (MCP) server and web planner work with portable .rfstudio files. Apache-2.0.
+
+## Start here
+
+- [Repository and build instructions](https://github.com/Ayrical/ayrical-rf-studio): Build from source with Node 22.17.1 or newer in 22.x, pnpm 10.28.2, Rust 1.97.0 and a C++ compiler.
+- [CLI installation](https://raw.githubusercontent.com/Ayrical/ayrical-rf-studio/main/apps/cli/README.md): Install rf-studio locally or run node apps/cli/dist/cli.js after building.
+- [First link](https://raw.githubusercontent.com/Ayrical/ayrical-rf-studio/main/docs/first-link.md): Calculate free-space path loss, received power and fade margin at 5.8 GHz with synthetic sites.
+- [Agent guide](https://raw.githubusercontent.com/Ayrical/ayrical-rf-studio/main/docs/agent-guide.md): CLI and MCP tools for projects, sites, scenarios, LINKPlanner, KML, KMZ, CSV and GeoJSON. Use rf-studio <command> --help --json for input schemas.
+- [Web planner](https://raw.githubusercontent.com/Ayrical/ayrical-rf-studio/main/docs/user-guide.md): Terrain, Fresnel clearance, antenna heights and point-to-point NTIA ITM (Longley–Rice).
+- [Self-hosting](https://raw.githubusercontent.com/Ayrical/ayrical-rf-studio/main/docs/self-hosting.md): Multi-user Docker setup.
+
+## Modeling and access limits
+
+The equipment catalog is synthetic. The scalar link budget and area coverage preview use ideal free-space loss. Use a terrain profile for obstruction analysis. Report model, units, source and warnings. Review changes on a separate scenario. Start MCP with --read-only and omit datasets from --features if downloads must be disabled. Save and close a local browser plan before editing its file with the CLI.
