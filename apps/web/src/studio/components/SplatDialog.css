@@ -1,0 +1,42 @@
+@scope (.studio) {
+  .splat {
+    width: min(34rem, 94vw);
+    font-size: var(--text-sm);
+  }
+  .splat fieldset,
+  .splat form,
+  .splat fieldset > div,
+  .splat__result {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .splat fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .splat fieldset > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .splat form > p:not(.field__error) {
+    color: var(--text-muted);
+  }
+  .splat__result {
+    padding: var(--space-4);
+    background: var(--accent-tint);
+    border-radius: var(--radius-sm);
+  }
+  .splat__result strong {
+    display: block;
+    font-size: var(--text-xl);
+    color: var(--accent);
+  }
+  .splat summary {
+    cursor: pointer;
+  }
+  .splat pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

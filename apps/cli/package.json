@@ -7,6 +7,7 @@
   "type": "module",
   "files": [
     "dist/cli.js",
+    "dist/web/**",
     "native/**",
     "README.md"
   ],

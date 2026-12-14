@@ -7,7 +7,7 @@ check Fresnel zone clearance and estimate path loss over terrain with NTIA ITM (
 Use the web planner for maps and profiles, or give an AI agent access through the local
 Model Context Protocol (MCP) server. All three use portable `.rfstudio` files.
 
-[First link budget](docs/first-link.md) · [Agent guide](docs/agent-guide.md) · [LLM index](llms.txt) · [Web planner](#run-the-web-planner) · [Self-hosting](docs/self-hosting.md)
+[Project site](https://ayrical.github.io/ayrical-rf-studio/) · [Shared local workspace](#open-a-shared-local-workspace) · [SPLAT! path study](docs/splat.md) · [First link budget](docs/first-link.md) · [Agent guide](docs/agent-guide.md) · [LLM index](llms.txt) · [Web planner](#run-the-web-planner) · [Self-hosting](docs/self-hosting.md)
 
 ## Start with the CLI
 
@@ -27,19 +27,36 @@ Try the [5.8 GHz worked example](docs/first-link.md) or [install `rf-studio` on 
 The [example catalog](packages/catalog-data/README.md) contains fictional equipment. Use verified
 radio and antenna specifications for engineering and purchasing.
 
+## Open a shared local workspace
+
+Build the map alongside the CLI with [Emscripten 4.0.23](packages/itm-wasm/README.md#build-and-use)
+active. Use a fresh project path for this example.
+
+```sh
+pnpm workspace:build
+node apps/cli/dist/cli.js project create ridge.rfstudio --id ridge --name Ridge --actor-id planner
+node apps/cli/dist/cli.js serve ridge.rfstudio
+```
+
+The planner opens in your browser. Edits write directly to the file. Run CLI commands or
+[connect a local MCP client](docs/agent-guide.md) to that same path in another terminal.
+The map follows new revisions while you are between edits. Keep the printed link private.
+Press Ctrl-C to stop the workspace. See [how saves and conflicts work](docs/user-guide.md#shared-local-workspace).
+
 ## Choose a workflow
 
 | Task | Start here |
 | --- | --- |
 | Check a path over a ridge | [Terrain profiles](docs/browser-terrain.md) and [point-to-point ITM](docs/ntia-itm-integration.md) |
+| Compare SPLAT! ITM and ITWOM with local SDF tiles | [CLI and browser path studies](docs/splat.md) |
 | Model rain and multipath | [Propagation and outage](docs/propagation-outage.md) |
 | Compare point-to-multipoint links | [PMP evaluation](docs/pmp-evaluation.md) |
 | Bring in an existing network | [LINKPlanner](docs/lpp-migration.md), [KML or KMZ](docs/kml-kmz-migration.md), CSV or GeoJSON |
 | Have an agent inspect a saved project | [Local MCP and CLI recipes](docs/agent-guide.md) |
 
 The area coverage preview and scalar link budget assume free space. Use terrain analysis
-to evaluate obstructions. Save and close a browser project before editing its file in the CLI,
-then reopen the updated file. The local browser keeps its own working copy.
+to evaluate obstructions. The standalone browser mode below keeps a separate working copy.
+Use `serve` to work directly on the CLI file.
 
 ## Run the web planner
 
@@ -74,7 +91,7 @@ frozen lockfile and rebuild. For shared installations, follow the [upgrade guide
 
 ## Design direction
 
-The [architecture review](docs/architecture-review.md) evaluates a single local workspace for the CLI, map and agents, plus an optional SPLAT! adapter. These are proposals.
+The [architecture review](docs/architecture-review.md) covers the shared workspace, optional propagation engines and proposed scenario review features.
 
 ## Contribute
 

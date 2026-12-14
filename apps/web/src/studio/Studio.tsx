@@ -9,6 +9,7 @@ import {
   FileOutput,
   GitBranch,
   History,
+  RadioTower,
   Redo2,
   Save,
   Search,
@@ -36,6 +37,7 @@ import type { MapAction } from "./components/MapCanvas";
 import { MapControls } from "./components/MapControls";
 import { ProfileTray } from "./components/ProfileTray";
 import { ScenarioCompare } from "./components/ScenarioCompare";
+import { SplatDialog } from "./components/SplatDialog";
 import { TerrainDatasetPanel } from "./components/TerrainDatasetPanel";
 import { ToastQueue } from "./components/ToastQueue";
 import { TopologyExplorer } from "./components/TopologyExplorer";
@@ -90,13 +92,6 @@ const NO_TERRAIN_SOURCES_SERVER =
 
 export default function Studio({ workspace: projectWorkspace, canEdit }: StudioProps) {
   const project = useProjectStore(projectWorkspace.store);
-  const projectDocument = projectWorkspace.useDocument({
-    ledger: project.ledger,
-    projectName: project.projectName,
-    pending: project.pending,
-    busy: project.busy,
-    retryPending: project.retryPending,
-  });
   const { links, scenarios, sites } = project;
   const [terrainSources, setTerrainSources] = useState<readonly ProjectCogSource[]>(() =>
     collectRecordedCogSources(project.projectState),
@@ -153,6 +148,17 @@ export default function Studio({ workspace: projectWorkspace, canEdit }: StudioP
   const [placementActive, setPlacementActive] = useState(false);
 
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [splatOpen, setSplatOpen] = useState(false);
+  const projectDocument = projectWorkspace.useDocument({
+    ledger: project.ledger,
+    projectName: project.projectName,
+    pending: project.pending,
+    busy: project.busy,
+    editing: Boolean(
+      editorIntent || newSiteCoordinates || importOpen || historyOpen || compareOpen || splatOpen,
+    ),
+    retryPending: project.retryPending,
+  });
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [terrainOpen, setTerrainOpen] = useState(false);
@@ -297,7 +303,7 @@ export default function Studio({ workspace: projectWorkspace, canEdit }: StudioP
     openSettings: () => setSettingsOpen(true),
     addSite: () => openEditor({ mode: "create", entityType: "site" }),
     planLink: () => openEditor({ mode: "create", entityType: "rfLink" }),
-  });
+  }).filter(({ id }) => !projectWorkspace.cli || (id !== "file.new" && id !== "file.open"));
   useCommandShortcuts(commands);
   const shortcutTitle = (label: string, commandId: string) => {
     const shortcut = commands.find(({ id }) => id === commandId)?.shortcut;
@@ -351,12 +357,14 @@ export default function Studio({ workspace: projectWorkspace, canEdit }: StudioP
                 <span className="studio-header__mark">
                   <BrandMark />
                 </span>
-                <nav className="studio-header__crumb" aria-label="Breadcrumb">
-                  <Link to="/app" onClick={guardLeave}>
-                    Projects
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                </nav>
+                {!projectWorkspace.cli ? (
+                  <nav className="studio-header__crumb" aria-label="Breadcrumb">
+                    <Link to="/app" onClick={guardLeave}>
+                      Projects
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                  </nav>
+                ) : null}
                 <div className="studio-header__project">
                   <strong className="truncate" title={project.projectName}>
                     {project.projectName}
@@ -495,6 +503,18 @@ export default function Studio({ workspace: projectWorkspace, canEdit }: StudioP
                 />
               </label>
               <div className="studio-header__end">
+                {projectWorkspace.cli ? (
+                  <button
+                    type="button"
+                    className="tool tool--agent"
+                    aria-label="SPLAT!"
+                    title="SPLAT! terrain path study"
+                    onClick={() => setSplatOpen(true)}
+                  >
+                    <RadioTower size={16} aria-hidden="true" />
+                    <span className="tool__label">SPLAT!</span>
+                  </button>
+                ) : null}
                 {projectWorkspace.hosted ? (
                   <AgentMenu projectId={projectWorkspace.hosted.projectId} onLeave={guardLeave} />
                 ) : null}
@@ -532,9 +552,18 @@ export default function Studio({ workspace: projectWorkspace, canEdit }: StudioP
                 ))}
               </section>
             ) : null}
-            {project.warning ? (
+            {splatOpen && projectWorkspace.cli ? (
+              <SplatDialog
+                run={projectWorkspace.cli.runSplat}
+                sites={sites}
+                link={link}
+                scenario={activeScenario}
+                onClose={() => setSplatOpen(false)}
+              />
+            ) : null}
+            {project.warning || projectDocument.warning ? (
               <div role="alert" className="project-conflict">
-                {project.warning}
+                {project.warning ?? projectDocument.warning}
               </div>
             ) : null}
             {project.pending ? (
@@ -631,6 +660,12 @@ export default function Studio({ workspace: projectWorkspace, canEdit }: StudioP
                       Connect an agent
                     </Link>
                     .
+                  </p>
+                ) : projectWorkspace.cli ? (
+                  <p>
+                    Changes save directly to the file opened by <code>rf-studio serve</code>.
+                    Connect an agent with <code>rf-studio mcp</code> on that file. Close edit panels
+                    to see new revisions.
                   </p>
                 ) : (
                   <p>

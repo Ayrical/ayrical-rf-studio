@@ -10,32 +10,26 @@ import type {
   ProjectSessionSnapshot,
 } from "../studio/domain/projectSession";
 import { isLedgerPrefix, ledgerHead } from "./projectHead";
-import type { WorkingCopyStore } from "./workingCopyStore";
 
 /** The actor recorded on transactions made in the browser without an account. */
 export const LOCAL_ACTOR_ID = "user:local";
 
 const NOTHING_PENDING: ProjectSessionActionResult = {
   ok: true,
-  message: "Every change is already stored in this browser.",
+  message: "Every change is already stored.",
 };
 
-/**
- * A planner session on a browser working copy (#542).
- *
- * Each commit must append exactly one transaction to the current head. The candidate is exported
- * and re-imported through project-core (schema, checksums, transaction chain) before it is
- * written, and the written working copy must still be at the head this session last stored, so
- * another tab's edit is refused rather than overwritten. The new ledger is published only after
- * IndexedDB reports the write committed; a failed write leaves the ledger unchanged and rejects.
- */
+/** The browser copy and CLI file both accept one confirmed append at a time. */
 export class LocalProjectSession implements ProjectSession {
   private snapshot: ProjectSessionSnapshot;
   private readonly listeners = new Set<() => void>();
 
   constructor(
-    private readonly store: WorkingCopyStore,
-    readonly workingCopyId: string,
+    private readonly persist: (
+      head: string,
+      candidate: ProjectLedger,
+      json: string,
+    ) => Promise<unknown>,
     initialLedger: ProjectLedger,
   ) {
     this.snapshot = {
@@ -61,6 +55,17 @@ export class LocalProjectSession implements ProjectSession {
     for (const listener of this.listeners) listener();
   }
 
+  /** The incoming ledger must have passed project-core validation before this call. */
+  follow(next: ProjectLedger) {
+    const { ledger, busy } = this.snapshot;
+    if (busy) throw new Error("Wait for the previous change to be stored");
+    if (!isLedgerPrefix(ledger, next))
+      throw new Error(
+        "The file history has changed. Download your current copy before reopening the CLI workspace.",
+      );
+    if (ledgerHead(ledger) !== ledgerHead(next)) this.publish({ ledger: next, warning: undefined });
+  }
+
   async commit(candidate: ProjectLedger): Promise<void> {
     if (this.snapshot.busy) throw new Error("Wait for the previous change to be stored");
     const previous = this.snapshot.ledger;
@@ -78,11 +83,11 @@ export class LocalProjectSession implements ProjectSession {
       throw new Error(`New browser transactions must be attributed to ${LOCAL_ACTOR_ID}`);
     this.publish({ busy: true, warning: undefined });
     try {
-      await this.store.commit(this.workingCopyId, ledgerHead(previous), validated, ledgerJson);
+      await this.persist(ledgerHead(previous), validated, ledgerJson);
       this.publish({ ledger: validated, busy: false });
     } catch (error) {
       const message = error instanceof Error ? error.message : "The change could not be stored";
-      this.publish({ busy: false, warning: `${message} The change was not applied.` });
+      this.publish({ busy: false, warning: message });
       throw new Error(message, { cause: error });
     }
   }

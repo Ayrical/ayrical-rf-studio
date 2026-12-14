@@ -8,6 +8,27 @@ to your organization's project history.
 
 The [CLI](../apps/cli/README.md) and local MCP server can open the same portable project files.
 
+## Shared local workspace
+
+[Build the CLI and web planner together](../README.md#open-a-shared-local-workspace), then
+run `rf-studio serve /path/to/plan.rfstudio` on an existing file. Use the URL it opens
+on this computer. The URL grants read and write access while this process runs. Keep it
+out of logs and prompts. Use Ctrl-C to end the session. For a new session, open the new URL.
+
+- **CLI connected** means the planner is using the same file as the CLI and local MCP.
+  Each browser edit adds one transaction as `user:local`. Download saves a separate copy.
+- Between edits the browser checks for new revisions every two seconds. Close the active
+  editor or study to refresh. A save based on stale data is refused. Copy any draft text,
+  close the editor, inspect the updated plan and reapply the change. Restart the workspace
+  if the file was replaced with a different project.
+- **Undo** applies across the project. Check **History** before undoing a change because
+  the most recent transaction may come from a CLI user or an agent.
+- To inspect the project with an agent, use its absolute file path and a separate MCP
+  connection. The workspace URL is for your browser only.
+- For [SPLAT!](splat.md), launch with `--splat-terrain ./tiles`, choose **SPLAT!** in
+  the toolbar and select two sites, heights above ground, frequency and propagation model.
+  The study shows the report and inputs without changing your plan.
+
 ## Working on local files
 
 In local mode, **Projects** lists the projects kept in this browser. Use **New project** to start

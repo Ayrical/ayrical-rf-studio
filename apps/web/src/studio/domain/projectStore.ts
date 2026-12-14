@@ -437,7 +437,7 @@ export function useProjectStore(input: ProjectStoreInput) {
     try {
       if (!canUndo(ledger)) return { ok: false, message: "No change is available to undo" };
       await session.commit(undoLastTransaction(ledger, new Date().toISOString(), userId));
-      return { ok: true, message: "Undo is confirmed in cloud history." };
+      return { ok: true, message: "Undo is recorded in project history." };
     } catch (error) {
       return { ok: false, message: session.reportError(error) };
     }
@@ -447,7 +447,7 @@ export function useProjectStore(input: ProjectStoreInput) {
     try {
       if (!canRedo(ledger)) return { ok: false, message: "No change is available to redo" };
       await session.commit(redoLastTransaction(ledger, new Date().toISOString(), userId));
-      return { ok: true, message: "Redo is confirmed in cloud history." };
+      return { ok: true, message: "Redo is recorded in project history." };
     } catch (error) {
       return { ok: false, message: session.reportError(error) };
     }

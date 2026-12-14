@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router";
 import { NotFound } from "../components/NotFound";
+import CliProjectEditor from "./CliProjectEditor";
 import LocalProjectEditor from "./LocalProjectEditor";
 import LocalProjects from "./LocalProjects";
 import { LocalShell } from "./LocalShell";
@@ -32,6 +33,7 @@ export default function LocalRoutes() {
           </LocalShell>
         }
       />
+      <Route path="app/workspace" element={<CliProjectEditor />} />
       <Route path="app/local/:workingCopyId" element={<LocalProjectEditor />} />
       {SERVER_ONLY_PATHS.map((path) => (
         <Route key={path} path={path} element={<Navigate to="/app" replace />} />

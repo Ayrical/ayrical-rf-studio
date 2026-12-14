@@ -58,6 +58,7 @@ const APPROVED_USER_NAVIGATION = new Set([
   "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/agent-guide.md",
   "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/first-link.md",
   "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/user-guide.md",
+  "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/splat.md",
 ]);
 const INERT_CLASSIFICATIONS = new Set([
   "diagnostic-reference",

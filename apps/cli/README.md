@@ -8,6 +8,22 @@ Run `rf-studio guide` for the [agent guide](../../docs/agent-guide.md) or
 `rf-studio <command> --help --json` for the command's input contract. The MCP server
 also exposes the guide at `rfstudio://guide/agent`.
 
+## Shared local workspace
+
+Build the [workspace](../../README.md#open-a-shared-local-workspace) before packaging to
+include the browser planner. The CLI-only build supports `rf splat` without the map.
+
+```sh
+rf-studio serve ridge.rfstudio
+```
+
+The command binds an ephemeral port on 127.0.0.1 and opens the map from an interactive
+terminal. With `--json`, it returns a private `data.url` and continues serving until you
+stop it. Anyone with the link on this machine can edit that file. Never log the URL.
+Use `--dry-run` to validate a project without starting the server. See
+[conflicts and saving](../../docs/user-guide.md#shared-local-workspace) and
+[optional SPLAT! studies](../../docs/splat.md).
+
 ## Cloud authentication
 
 To work with a team, ask the administrator of your [self-hosted server](../../docs/self-hosting.md)
@@ -77,7 +93,9 @@ mixed with terminal output.
 
 Use Node.js 22.17.1 or later in the 22.x series, pnpm 10.28.2, Rust 1.97 and a C++
 compiler. Rust builds the dataset cache and terrain model helpers for your platform.
-Run these commands in the repository root.
+Run these commands in the repository root. To include the browser map, activate
+[Emscripten 4.0.23](../../packages/itm-wasm/README.md#build-and-use) and replace
+`pnpm cli:build` below with `pnpm workspace:build` before packing.
 
 ```sh
 pnpm install --frozen-lockfile

@@ -199,6 +199,7 @@ describe("published command contract", () => {
       "cloud push",
       "cloud bind",
       "cloud pull",
+      "serve",
       "project create",
       "scenario merge apply",
       "scenario create",

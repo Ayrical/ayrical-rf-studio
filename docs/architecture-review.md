@@ -2,7 +2,11 @@
 
 **Recommendation for [#1](https://github.com/Ayrical/ayrical-rf-studio/issues/1).** Rebuild the way people open, compare and share plans. Keep the RF engines, importers, transaction history and scenario model. Ship the CLI as the default installation, with a browser map in the same download. Keep Docker as the team option.
 
-## What works today
+The first implementation includes the [shared local workspace](user-guide.md#shared-local-workspace)
+and [SPLAT! point-to-point adapter](splat.md). Platform downloads, integrated agent
+proposal review and coverage overlays remain proposals.
+
+## Starting point before the rebuild
 
 | Surface | Good fit | Where the workflow breaks |
 | --- | --- | --- |

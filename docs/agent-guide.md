@@ -26,6 +26,21 @@ require your team's [self-hosted server](self-hosting.md).
    --source <file>` and choose the encoding from the format — but the MCP tools
    still take the envelope literally.
 
+## Work alongside the local browser map
+
+The planner can run `rf-studio serve plan.rfstudio` from a workspace build. Connect your
+CLI or MCP tools to the **same absolute file path**. Never request the private browser URL.
+Read the latest revision before proposing changes. Use `--read-only` to review or
+`--scenario-mode branch` on an authorized local MCP connection to isolate changes.
+The browser follows committed revisions between edits. If you encounter a revision
+conflict, reread the project and review the conflicting changes before retrying.
+
+For a point-to-point SPLAT! study on macOS or Linux, inspect
+`rf-studio rf splat --help --json`. This CLI command requires a separately installed
+SPLAT! executable and `--splat-terrain` with standard SDF tiles. Include the returned
+model, version, warnings and terrain checksums with the path loss. The command does
+not modify the project. See the [worked example](splat.md).
+
 ## Recipe: sign in to Ayrical RF Studio Cloud and verify access
 
 Cloud commands resolve the server in this order: `--server`,
