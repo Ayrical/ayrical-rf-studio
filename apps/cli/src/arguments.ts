@@ -106,6 +106,16 @@ export const CLI_OPTION_SPECS: Record<CliOptionName, CliOptionSpec> = {
   name: { flags: ["--name"], valueName: "name", description: "Project or revision name." },
   description: { flags: ["--description"], valueName: "text", description: "Description." },
   "scenario-id": { flags: ["--scenario-id"], valueName: "id", description: "Scenario ID." },
+  "splat-terrain": {
+    flags: ["--splat-terrain"],
+    valueName: "dir",
+    description: "Directory of uncompressed SPLAT! SDF elevation tiles.",
+  },
+  "splat-bin": {
+    flags: ["--splat-bin"],
+    valueName: "path",
+    description: "Local SPLAT! executable (default: splat on PATH).",
+  },
   "cache-dir": {
     flags: ["--cache-dir"],
     valueName: "path",
@@ -185,6 +195,8 @@ const valueOptions: Record<
   "--name": { key: "name" },
   "--description": { key: "description" },
   "--scenario-id": { key: "scenarioId" },
+  "--splat-terrain": { key: "splatTerrain" },
+  "--splat-bin": { key: "splatBin" },
   "--cache-dir": { key: "cacheDirectory" },
   "--policy-path": { key: "policyPath" },
   "--server": { key: "server" },

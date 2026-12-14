@@ -92,13 +92,21 @@ export default function Landing() {
             <p>
               Import LINKPlanner, KML, KMZ, CSV or GeoJSON files. Compare antenna heights against an
               elevation profile and estimate point-to-point path loss with NTIA ITM (Longley–Rice).
-              The area coverage preview uses free-space loss only.
+              For a shared CLI map, build with <code>pnpm workspace:build</code> and open your file
+              with <code>rf-studio serve</code>. The area coverage preview uses free-space loss
+              only.
             </p>
             <a
               className="field-link"
               href="https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/user-guide.md"
             >
               Explore the web planner <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              className="field-link"
+              href="https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/splat.md"
+            >
+              Run a local SPLAT! path study <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
           <PathProfile />

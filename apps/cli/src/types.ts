@@ -35,6 +35,8 @@ export type CliOptionName =
   | "name"
   | "description"
   | "scenario-id"
+  | "splat-terrain"
+  | "splat-bin"
   | "cache-dir"
   | "policy-path"
   | "server"
@@ -81,6 +83,8 @@ export interface CliOptions {
   name?: string;
   description?: string;
   scenarioId?: string;
+  splatTerrain?: string;
+  splatBin?: string;
   cacheDirectory?: string;
   policyPath?: string;
   server?: string;
@@ -139,6 +143,8 @@ export interface BuiltinCommand {
     | "guide"
     | "completion"
     | "mcp"
+    | "serve"
+    | "splat"
     | "open"
     | "project-create"
     | "project-validate"

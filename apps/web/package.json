@@ -10,6 +10,7 @@
     "dev": "vite",
     "test": "vitest run",
     "test:account-pages-browser": "node scripts/account-pages-browser-smoke.mjs",
+    "test:workspace": "node scripts/cli-workspace-smoke.mjs",
     "test:local-mode-browser": "node scripts/local-mode-browser-smoke.mjs",
     "typecheck": "tsc -b --force --pretty false"
   },

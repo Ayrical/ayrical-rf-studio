@@ -70,7 +70,10 @@ export function createLocalWorkspace(input: {
   readonly workingCopy: LoadedWorkingCopy;
 }): LocalWorkspace {
   const { store, files, workingCopy } = input;
-  const session = new LocalProjectSession(store, workingCopy.summary.id, workingCopy.ledger);
+  const session = new LocalProjectSession(
+    (head, ledger, json) => store.commit(workingCopy.summary.id, head, ledger, json),
+    workingCopy.ledger,
+  );
   const document = new LocalDocument(store, session, files, workingCopy);
   return {
     session,

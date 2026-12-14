@@ -94,6 +94,7 @@ import {
   writeNewArtifact,
 } from "./io.js";
 import { completion, EXIT, usage, verbose, writeError, writeSuccess } from "./output.js";
+import { runSplat, SplatEngineError } from "./splat.js";
 import { terrainExtract } from "./terrain-extract.js";
 import {
   CliError,
@@ -102,6 +103,7 @@ import {
   type ServiceCommand,
   type ServiceMethod,
 } from "./types.js";
+import { startWorkspace } from "./workspace.js";
 
 export const CLI_VERSION = "0.1.5";
 
@@ -1371,6 +1373,67 @@ async function invokeBuiltin(
     }
     case "mcp":
       return mcp(options, trailing);
+    case "serve": {
+      if (
+        trailing.length !== 1 ||
+        !trailing[0] ||
+        extname(trailing[0]).toLowerCase() !== ".rfstudio" ||
+        options.project
+      ) {
+        throw new CliError(
+          "usage_error",
+          "serve requires one positional .rfstudio file",
+          EXIT.usage,
+        );
+      }
+      if (options.splatBin && !options.splatTerrain)
+        throw new CliError("usage_error", "--splat-bin requires --splat-terrain", EXIT.usage);
+      if (options.quiet && !options.json && !(dependencies.stdoutIsTTY ?? process.stdout.isTTY))
+        throw new CliError(
+          "usage_error",
+          "Use --json to receive the private workspace URL noninteractively.",
+          EXIT.usage,
+        );
+      const file = trailing[0];
+      if (options.dryRun) {
+        const ledger = await new FileProjectRepository(file).load();
+        return { data: { dryRun: true, revision: currentSnapshot(ledger).revision } };
+      }
+      const splat = options.splatTerrain
+        ? {
+            terrainDir: options.splatTerrain,
+            ...(options.splatBin ? { executable: options.splatBin } : {}),
+          }
+        : undefined;
+      const { url } = await startWorkspace(file, splat ? { splat } : {});
+      if (!options.json && (dependencies.stdoutIsTTY ?? process.stdout.isTTY)) {
+        (dependencies.openBrowser ?? openBrowserDetached)(url);
+      }
+      return { data: { url, project: basename(file), splat: !!splat } };
+    }
+    case "splat": {
+      rejectTrailing(trailing);
+      const terrainDir = required(options.splatTerrain, "--splat-terrain");
+      const input = await readJsonObject(options);
+      const ledger = await new FileProjectRepository(projectPath(options)).load();
+      try {
+        return {
+          data: await runSplat(ledger, input, {
+            terrainDir,
+            ...(options.splatBin ? { executable: options.splatBin } : {}),
+          }),
+        };
+      } catch (error) {
+        if (error instanceof SplatEngineError)
+          throw new CliError("io_error", error.message, EXIT.io);
+        if (ioError(error)) throw error;
+        throw new CliError(
+          "validation_failed",
+          error instanceof Error ? error.message : "SPLAT! analysis failed",
+          EXIT.validation,
+        );
+      }
+    }
     case "open":
       return openDesktopProject(trailing);
     case "project-create":

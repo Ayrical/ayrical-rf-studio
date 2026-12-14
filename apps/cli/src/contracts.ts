@@ -14,6 +14,7 @@ import { CLI_OPTION_SPECS } from "./arguments.js";
 import { commandName } from "./commands.js";
 import { datasetDiscardInputSchema, datasetProductInputSchema } from "./dataset-native.js";
 import { EXIT } from "./output.js";
+import { splatInputSchema } from "./splat.js";
 import {
   CliError,
   type CliOptionName,
@@ -172,6 +173,8 @@ export const BUILTIN_INPUT_CONTRACTS: Record<BuiltinHandler, BuiltinInputContrac
   "cloud-bind": NO_INPUT,
   completion: NO_INPUT,
   mcp: NO_INPUT,
+  serve: NO_INPUT,
+  splat: payloadContract(splatInputSchema),
   open: NO_INPUT,
   "project-create": NO_INPUT,
   "project-validate": {
@@ -241,6 +244,12 @@ function optionRequirement(
   definition: CommandDefinition,
   name: CliOptionName,
 ): CliOptionRequirement {
+  if (
+    definition.kind === "builtin" &&
+    definition.handler === "splat" &&
+    (name === "splat-terrain" || name === "input")
+  )
+    return "required";
   if (definition.kind === "builtin" && definition.handler === "project-create") {
     if (name === "project" || name === "actor-id") return "required";
     if (name === "id" || name === "name") return "required-or-inferred";

@@ -65,7 +65,7 @@ Options:
       --json               [optional] Emit machine-readable help or usage errors before startup`;
   }
   const positional =
-    command === "project create"
+    command === "project create" || command === "serve"
       ? (contract?.positional_fields.map((field) => ` <${field}>`).join("") ?? "")
       : "";
   const heading = command
@@ -258,6 +258,8 @@ function projectInfoSummary(data: JsonObject): string {
 function humanSuccess(command: string, data: unknown): string {
   const value = object(data);
   if (value === undefined) return JSON.stringify(data, null, 2);
+  if (command === "serve" && value.url)
+    return `Editing ${value.project} locally. Keep this link private. Press Ctrl-C to stop.\n${value.url}`;
   const summary =
     command === "import inspect"
       ? importInspectionSummary(value)

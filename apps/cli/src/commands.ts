@@ -105,6 +105,19 @@ export const COMMANDS: readonly CommandDefinition[] = [
     positionalFields: ["shell"],
   }),
   builtin(
+    "serve",
+    "serve",
+    "Open one writable .rfstudio file in the local browser planner. Ctrl-C stops sharing.",
+    {
+      positionalFields: ["file"],
+      cliOptions: ["splat-terrain", "splat-bin"],
+      mutation: true,
+    },
+  ),
+  builtin("rf splat", "splat", "Run a point-to-point SPLAT! study with local SDF terrain.", {
+    cliOptions: ["project", "splat-terrain", "splat-bin"],
+  }),
+  builtin(
     "open",
     "open",
     "Open an existing .rfstudio project with the system default application.",

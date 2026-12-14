@@ -27,6 +27,7 @@ export interface DocumentActionResult {
 }
 
 export interface ProjectDocument {
+  readonly warning?: string;
   readonly status: DocumentStatus;
   readonly headerAction: DocumentHeaderAction;
   /** Command palette titles for Save and Save as; absent keeps the cloud wording. */
@@ -38,12 +39,34 @@ export interface ProjectDocument {
 }
 
 export interface ProjectDocumentInput {
+  /** Hold the displayed revision while a draft is being edited. */
+  readonly editing?: boolean;
   readonly ledger: ProjectLedger;
   readonly projectName: string;
   readonly pending: boolean;
   readonly busy: boolean;
   readonly retryPending: () => Promise<unknown>;
 }
+
+export interface SplatStudy {
+  readonly scenarioId: string;
+  readonly fromSiteId: string;
+  readonly toSiteId: string;
+  readonly txHeightM: number;
+  readonly rxHeightM: number;
+  readonly frequencyMhz: number;
+  readonly model: "itm" | "itwom";
+}
+
+export interface SplatResult {
+  readonly pathLossDb: number;
+  readonly model: SplatStudy["model"];
+  readonly report: string;
+  readonly warnings: readonly string[];
+  readonly provenance: Record<string, unknown>;
+}
+
+export type RunSplat = (study: SplatStudy, signal: AbortSignal) => Promise<SplatResult>;
 
 /** Present only when a server hosts the project: hosted MCP addresses and COG uploads. */
 export interface HostedProject {
@@ -66,6 +89,8 @@ export interface ProjectWorkspace {
   /** Link-profile acquisition; absent means sampling uploaded project COG sources. */
   readonly terrainProvider?: LinkTerrainProvider;
   readonly hosted?: HostedProject;
+  /** A single file managed by the CLI, optionally with a local terrain directory. */
+  readonly cli?: { readonly runSplat: RunSplat | null };
   /** A quiet note on where the project lives, shown in the planner header. */
   readonly locationNote?: string;
   /**
