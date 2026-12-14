@@ -1,0 +1,31 @@
+{
+  "frequencyGigahertz": 11,
+  "pathLengthKilometers": 40,
+  "fadeMarginDb": 30,
+  "referenceBer": 0.001,
+  "parametersAtReferenceBer": true,
+  "budgetIncludesStaticLosses": true,
+  "multipath": {
+    "transmitterAntennaAltitudeMetersAmsl": 300,
+    "receiverAntennaAltitudeMetersAmsl": 500,
+    "meanTerrainElevationMetersAmsl": 200,
+    "meanTerrainExcludesTrees": true,
+    "geoclimaticFactorWorstMonthPercent": 0.0001,
+    "refractivityIncreaseDnd75NUnits": 20,
+    "pathClearanceCondition": "grazing-or-better-at-k-1.33"
+  },
+  "rain": {
+    "rainRateExceeded001MillimetersPerHour": 42,
+    "pathElevationAngleDegrees": 0,
+    "polarizationTiltAngleDegrees": 90,
+    "pathBelowMeltingLayer": true
+  },
+  "selectiveSignature": {
+    "method": "normalized-system-parameters",
+    "baudPeriodNanoseconds": 35.5,
+    "minimumPhaseKn": 15.4,
+    "nonMinimumPhaseKn": 15.4
+  },
+  "crossPolarization": { "kind": "single-polarization" },
+  "diversity": { "kind": "none" }
+}

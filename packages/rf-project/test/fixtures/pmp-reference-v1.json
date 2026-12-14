@@ -1,0 +1,281 @@
+{
+  "sector": {
+    "id": "sector-a",
+    "version": 1,
+    "ap": {
+      "siteId": "ap",
+      "latitude": 0,
+      "longitude": 0,
+      "groundElevationM": 0,
+      "heightAglM": 10,
+      "radio": {
+        "id": "synthetic-reference",
+        "revision": "1",
+        "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+      },
+      "antenna": {
+        "id": "synthetic-reference",
+        "revision": "1",
+        "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance",
+        "peakGainDbi": 15,
+        "patternModel": "separable-cuts-v1",
+        "patternPoints": [
+          {
+            "cut": "azimuth",
+            "angleDegrees": 0,
+            "relativeGainDb": 0
+          },
+          {
+            "cut": "elevation",
+            "angleDegrees": 0,
+            "relativeGainDb": 0
+          }
+        ],
+        "polarization": "vertical"
+      },
+      "boresightConvention": "true",
+      "azimuthDeg": 90,
+      "mechanicalTiltDeg": 0,
+      "electricalTiltDeg": 0
+    },
+    "frequencyMHz": 5800,
+    "channelWidthMHz": 20,
+    "txPowerDbm": 20,
+    "txFeederLossDb": 0,
+    "duplex": "tdd",
+    "downlinkDutyFraction": 0.75,
+    "synchronization": "synthetic synchronized frame; supplied mean interferer powers",
+    "atpc": "disabled",
+    "eirpLimitDbm": null,
+    "regulatorySource": null
+  },
+  "subscribers": [
+    {
+      "id": "cpe-1",
+      "version": 1,
+      "terminal": {
+        "siteId": "cpe-1",
+        "latitude": 0,
+        "longitude": 0.01,
+        "groundElevationM": 0,
+        "heightAglM": 10,
+        "radio": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        },
+        "antenna": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance",
+          "peakGainDbi": 10,
+          "patternModel": "separable-cuts-v1",
+          "patternPoints": [
+            {
+              "cut": "azimuth",
+              "angleDegrees": 0,
+              "relativeGainDb": 0
+            },
+            {
+              "cut": "elevation",
+              "angleDegrees": 0,
+              "relativeGainDb": 0
+            }
+          ],
+          "polarization": "vertical"
+        },
+        "boresightConvention": "true",
+        "azimuthDeg": 270,
+        "mechanicalTiltDeg": 0,
+        "electricalTiltDeg": 0
+      },
+      "rxFeederLossDb": 0,
+      "receiverInputNoiseTemperatureK": 290,
+      "noiseFigureDb": 0,
+      "demandMbps": 10,
+      "slaMinimumMbps": 5,
+      "airtimeWeight": 1
+    },
+    {
+      "id": "cpe-2",
+      "version": 1,
+      "terminal": {
+        "siteId": "cpe-2",
+        "latitude": 0,
+        "longitude": 0.02,
+        "groundElevationM": 0,
+        "heightAglM": 10,
+        "radio": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        },
+        "antenna": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance",
+          "peakGainDbi": 10,
+          "patternModel": "separable-cuts-v1",
+          "patternPoints": [
+            {
+              "cut": "azimuth",
+              "angleDegrees": 0,
+              "relativeGainDb": 0
+            },
+            {
+              "cut": "elevation",
+              "angleDegrees": 0,
+              "relativeGainDb": 0
+            }
+          ],
+          "polarization": "vertical"
+        },
+        "boresightConvention": "true",
+        "azimuthDeg": 270,
+        "mechanicalTiltDeg": 0,
+        "electricalTiltDeg": 0
+      },
+      "rxFeederLossDb": 0,
+      "receiverInputNoiseTemperatureK": 290,
+      "noiseFigureDb": 0,
+      "demandMbps": 100,
+      "slaMinimumMbps": 30,
+      "airtimeWeight": 1
+    }
+  ],
+  "associations": [
+    {
+      "version": 1,
+      "sectorId": "sector-a",
+      "subscriberId": "cpe-1",
+      "state": "associated",
+      "path": {
+        "id": "synthetic-reference",
+        "revision": "1",
+        "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance",
+        "basicLossDb": 100,
+        "model": "supplied synthetic basic loss; no LOS claim",
+        "terrainProfile": null,
+        "clutter": null
+      },
+      "polarizationMismatchDb": 0
+    },
+    {
+      "version": 1,
+      "sectorId": "sector-a",
+      "subscriberId": "cpe-2",
+      "state": "associated",
+      "path": {
+        "id": "synthetic-reference",
+        "revision": "1",
+        "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance",
+        "basicLossDb": 100,
+        "model": "supplied synthetic basic loss; no LOS claim",
+        "terrainProfile": null,
+        "clutter": null
+      },
+      "polarizationMismatchDb": 0
+    }
+  ],
+  "interference": {
+    "version": 1,
+    "id": "interference-1",
+    "basis": "receiver-input-mean-power",
+    "aggregation": "linear-power-sum",
+    "windowSeconds": 60,
+    "timingAndLoad": "both emitters continuous; fully overlapping channel; powers already include mask/filter/pattern/path/polarization",
+    "emitters": [
+      {
+        "id": "emitter-a",
+        "source": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        },
+        "coupling": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        },
+        "receivedPowerDbmBySubscriber": [
+          {
+            "subscriberId": "cpe-1",
+            "powerDbm": -90
+          },
+          {
+            "subscriberId": "cpe-2",
+            "powerDbm": -90
+          }
+        ]
+      },
+      {
+        "id": "emitter-b",
+        "source": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        },
+        "coupling": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        },
+        "receivedPowerDbmBySubscriber": [
+          {
+            "subscriberId": "cpe-1",
+            "powerDbm": -90
+          },
+          {
+            "subscriberId": "cpe-2",
+            "powerDbm": -90
+          }
+        ]
+      }
+    ]
+  },
+  "capacity": {
+    "version": 1,
+    "id": "capacity-1",
+    "direction": "downlink",
+    "basis": "application-goodput",
+    "statistic": "mean",
+    "windowSeconds": 60,
+    "scheduler": "demand-capped-weighted-airtime-v1",
+    "payloadEfficiency": 0.8,
+    "retransmissionEfficiency": 1,
+    "upstreamLimitMbps": 1000,
+    "assumptions": {
+      "id": "synthetic-reference",
+      "revision": "1",
+      "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+    },
+    "modes": [
+      {
+        "id": "low",
+        "modulation": "synthetic modulation",
+        "coding": "synthetic coding",
+        "spatialStreams": 1,
+        "minimumSinrDb": 0,
+        "phyRateMbps": 50,
+        "source": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        }
+      },
+      {
+        "id": "high",
+        "modulation": "synthetic modulation",
+        "coding": "synthetic coding",
+        "spatialStreams": 1,
+        "minimumSinrDb": 20,
+        "phyRateMbps": 100,
+        "source": {
+          "id": "synthetic-reference",
+          "revision": "1",
+          "source": "rfstudio:fixture:pmp-reference-v1; explicit synthetic assumptions, not vendor performance"
+        }
+      }
+    ]
+  }
+}

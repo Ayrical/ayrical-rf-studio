@@ -1,0 +1,26 @@
+# The image builds from the pnpm workspace; keep the context to sources and manifests.
+.git
+.github
+.claude
+.artifacts
+**/node_modules
+**/dist
+**/target
+**/.wrangler
+**/coverage
+**/.deploy
+apps/server/data
+data
+*.rfstudio
+*.rfstudio.json
+*.rfstudio-terrain
+research
+evals
+supabase
+docs
+tmp
+*.log
+.env
+.env.*
+Dockerfile
+docker-compose.yml

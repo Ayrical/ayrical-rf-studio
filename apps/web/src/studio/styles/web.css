@@ -1,0 +1,17 @@
+.studio {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+@scope (.studio) {
+  .unresolved-links {
+    padding: 8px 16px;
+    max-height: 140px;
+    overflow: auto;
+    background: var(--panel);
+    color: var(--text);
+  }
+  .unresolved-links p {
+    margin: 4px 0;
+  }
+}

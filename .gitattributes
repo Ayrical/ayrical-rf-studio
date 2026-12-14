@@ -1,0 +1,2 @@
+# Keep formatter inputs stable across operating systems.
+* text=auto eol=lf

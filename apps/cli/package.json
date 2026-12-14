@@ -1,0 +1,58 @@
+{
+  "name": "@ayrical-rf/cli",
+  "version": "0.1.5",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "First-party command-line interface for Ayrical RF Studio",
+  "type": "module",
+  "files": [
+    "dist/cli.js",
+    "native/**",
+    "README.md"
+  ],
+  "bin": {
+    "rf-studio": "./dist/cli.js",
+    "rfstudio-dataset-helper-darwin-arm64": "./native/darwin-arm64/rfstudio-dataset-helper",
+    "rfstudio-dataset-helper-darwin-x64": "./native/darwin-x64/rfstudio-dataset-helper",
+    "rfstudio-dataset-helper-linux-arm64": "./native/linux-arm64/rfstudio-dataset-helper",
+    "rfstudio-dataset-helper-linux-x64": "./native/linux-x64/rfstudio-dataset-helper",
+    "rfstudio-dataset-helper-win32-arm64": "./native/win32-arm64/rfstudio-dataset-helper.exe",
+    "rfstudio-dataset-helper-win32-x64": "./native/win32-x64/rfstudio-dataset-helper.exe",
+    "rfstudio-itm-helper-darwin-arm64": "./native/darwin-arm64/rfstudio-itm-helper",
+    "rfstudio-itm-helper-darwin-x64": "./native/darwin-x64/rfstudio-itm-helper",
+    "rfstudio-itm-helper-linux-arm64": "./native/linux-arm64/rfstudio-itm-helper",
+    "rfstudio-itm-helper-linux-x64": "./native/linux-x64/rfstudio-itm-helper",
+    "rfstudio-itm-helper-win32-arm64": "./native/win32-arm64/rfstudio-itm-helper.exe",
+    "rfstudio-itm-helper-win32-x64": "./native/win32-x64/rfstudio-itm-helper.exe"
+  },
+  "engines": {
+    "node": ">=22.17.1 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit && node ../../scripts/build-cli-native-helper.mjs && node ../../scripts/bundle-node-esm.mjs --shebang --entry src/cli.ts --conditions development --target node22.17 --outfile dist/cli.js",
+    "test": "vitest run --exclude test/stdio-integration.test.ts",
+    "test:stdio": "pnpm build && vitest run test/stdio-integration.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@ayrical-rf/cloud-api": "workspace:*",
+    "@ayrical-rf/collaboration-http": "workspace:*",
+    "@ayrical-rf/collaboration-core": "workspace:*",
+    "@better-auth/memory-adapter": "^1.7.2",
+    "@better-auth/mcp": "^1.7.2",
+    "@better-auth/oauth-provider": "^1.7.2",
+    "@hono/node-server": "^1.19.17",
+    "@ayrical-rf/export-core": "workspace:*",
+    "@ayrical-rf/import-core": "workspace:*",
+    "@ayrical-rf/map-core": "workspace:*",
+    "@ayrical-rf/mcp-server": "workspace:*",
+    "@ayrical-rf/project-core": "workspace:*",
+    "@ayrical-rf/terrain-core": "workspace:*",
+    "@types/node": "^24.0.0",
+    "better-auth": "^1.7.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "zod": "^4.4.3"
+  }
+}

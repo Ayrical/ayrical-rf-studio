@@ -1,0 +1,632 @@
+@scope (.studio) {
+  /* import.css — carved from the former monolithic styles.css (item 15). Tokens-only. */
+  .import-backdrop {
+    position: fixed;
+    inset: 58px 0 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--surface-backdrop);
+    backdrop-filter: blur(5px);
+  }
+
+  .import-panel {
+    width: min(980px, calc(100vw - 48px));
+    max-height: calc(100vh - 106px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    background: var(--surface-modal);
+    box-shadow: 0 24px 90px var(--shadow-ink-strong);
+  }
+
+  .import-loading {
+    position: fixed;
+    inset: 58px 0 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: var(--surface-backdrop);
+    font-size: var(--text-sm);
+  }
+
+  .import-panel__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 20px 16px;
+    border-bottom: 1px solid var(--line-strong);
+    background: linear-gradient(135deg, var(--accent-tint), transparent 48%);
+  }
+
+  .import-panel__header h2 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+
+  .import-panel__header p,
+  .import-section__heading p {
+    margin: 5px 0 0;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  .import-panel__body {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    overflow: auto;
+  }
+
+  .import-resume {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    grid-column: 1 / -1;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--status-info-border);
+    border-radius: var(--radius-sm);
+    color: var(--status-info-text);
+    background: var(--status-info-tint);
+    font-size: var(--text-sm);
+  }
+
+  .import-resume button {
+    flex: 0 0 auto;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    color: var(--text-muted);
+    background: transparent;
+    cursor: pointer;
+    font-size: var(--text-xs);
+  }
+
+  .import-section,
+  .import-diagnostics {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--overlay-soft);
+  }
+
+  .import-section__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+
+  .import-section__heading h3,
+  .import-diagnostics h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-sm);
+  }
+
+  .import-step {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--accent-border);
+    border-radius: 50%;
+    color: var(--accent);
+    background: var(--accent-soft);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+
+  .import-file-picker {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 13px;
+    border: 1px dashed var(--accent-border);
+    border-radius: 8px;
+    color: var(--accent);
+    background: var(--accent-tint);
+    cursor: pointer;
+  }
+
+  .import-file-picker:hover {
+    background: var(--accent-tint);
+  }
+
+  .import-file-picker:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .import-file-picker > span {
+    min-width: 0;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .import-file-picker strong {
+    overflow: hidden;
+    color: var(--text);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .import-file-picker small {
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+  }
+
+  .import-file-picker input {
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .import-source-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 10px 0 0;
+  }
+
+  .import-source-facts div {
+    min-width: 0;
+    padding: 7px;
+    border-radius: 5px;
+    background: var(--overlay-soft);
+  }
+
+  .import-source-facts dt {
+    margin-bottom: 3px;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .import-source-facts dd {
+    overflow: hidden;
+    margin: 0;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .import-kind,
+  .import-field,
+  .import-reason {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-weight: 650;
+  }
+
+  .import-kind {
+    margin-bottom: 9px;
+  }
+
+  .import-kind select,
+  .import-field select,
+  .import-reason input {
+    width: 100%;
+    height: 31px;
+    min-width: 0;
+    padding: 0 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--surface-input);
+    font-size: var(--text-xs);
+  }
+
+  .import-field strong {
+    color: var(--status-warn-text);
+  }
+
+  .import-mapping-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .import-secondary-button,
+  .import-apply-button,
+  .import-cancel-button {
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  .import-secondary-button {
+    width: 100%;
+    margin-top: 11px;
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    background: var(--accent-soft);
+  }
+
+  .import-secondary-button:disabled,
+  .import-apply-button:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+
+  .import-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .import-stat-grid div {
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .import-stat-grid strong,
+  .import-stat-grid span {
+    display: block;
+  }
+
+  .import-stat-grid strong {
+    color: var(--text);
+    font-size: var(--text-lg);
+  }
+
+  .import-stat-grid span {
+    margin-top: 2px;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+  }
+
+  .import-capability {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 9px;
+    padding: 8px;
+    border: 1px solid var(--status-warn-border);
+    border-radius: 6px;
+    color: var(--status-warn-text-dim);
+    background: var(--status-warn-tint);
+    font-size: var(--text-sm);
+    line-height: 1.45;
+  }
+
+  .import-capability svg {
+    flex: 0 0 auto;
+  }
+
+  /* Item 17 — explicit blockers + audited partial accept. */
+  .import-blockers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .import-blocker-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    border: 1px solid var(--status-warn-border);
+    border-radius: var(--radius-pill);
+    color: var(--status-warn-text);
+    background: var(--status-warn-tint);
+    cursor: pointer;
+  }
+
+  .import-blocker-chip:disabled {
+    cursor: default;
+  }
+
+  .import-blocker-chip--rejected,
+  .import-blocker-chip--unresolvable {
+    border-color: var(--status-danger-border);
+    color: var(--status-danger-text);
+    background: var(--status-danger-tint);
+  }
+
+  .import-blocker-chip svg {
+    flex: 0 0 auto;
+  }
+
+  .import-failing-rows {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--panel-raised);
+  }
+
+  .import-failing-rows__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .import-failing-rows__head h4 {
+    margin: 0;
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+    color: var(--text);
+  }
+
+  .import-failing-rows__hint {
+    margin: var(--space-2) 0 var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .import-failing-rows ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .import-failing-rows label {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-xs);
+    background: var(--status-warn-tint);
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .import-failing-rows li.is-error label {
+    background: var(--status-danger-tint);
+  }
+
+  .import-failing-rows input {
+    align-self: center;
+  }
+
+  .import-failing-rows__line {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .import-failing-rows__reason {
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .import-message .import-blocker-subtitle {
+    color: var(--status-warn-text);
+  }
+
+  /* Diagnostic and row codes: kept, but demoted. The sentence leads; the code is a
+ * handle for support, so it reads quieter and smaller than the message it follows. */
+  .import-code {
+    color: var(--text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .import-diagnostic {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .import-draft-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    text-align: right;
+  }
+
+  .import-preview-table-wrap {
+    margin-top: 9px;
+    overflow-x: auto;
+  }
+
+  .import-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    table-layout: fixed;
+  }
+
+  .import-preview-table caption {
+    padding: 0 0 5px;
+    color: var(--text-faint);
+    text-align: left;
+  }
+
+  .import-preview-table th,
+  .import-preview-table td {
+    overflow: hidden;
+    padding: 5px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .import-preview-table th {
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .import-diagnostics {
+    grid-column: 1 / -1;
+  }
+
+  .import-diagnostics ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .import-diagnostics li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 5px;
+    color: var(--status-warn-text-dim);
+    background: var(--status-warn-tint);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .import-diagnostics li.is-error {
+    color: var(--status-danger-text);
+    background: var(--status-danger-tint);
+  }
+
+  .import-diagnostics svg {
+    flex: 0 0 auto;
+  }
+
+  .import-panel__footer {
+    display: grid;
+    grid-template-columns: minmax(170px, 1fr) minmax(220px, 360px) auto;
+    align-items: end;
+    gap: 9px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line-strong);
+    background: var(--surface-footer);
+  }
+
+  .import-message {
+    min-height: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .import-message span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--accent);
+  }
+
+  .import-cancel-button,
+  .import-apply-button {
+    padding: 0 13px;
+  }
+
+  .import-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+  }
+
+  .import-link-resolution {
+    display: grid;
+    gap: 6px;
+  }
+
+  .import-link-resolution p,
+  .import-link-resolution h4 {
+    margin: 0;
+  }
+
+  .import-link-resolution ul {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .import-link-resolution li {
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: var(--text-xs);
+  }
+
+  .import-link-resolution .is-error {
+    color: var(--status-danger-text);
+  }
+
+  .import-cancel-button {
+    border: 1px solid var(--line-strong);
+    color: var(--text-muted);
+    background: transparent;
+  }
+
+  .import-apply-button {
+    border: 1px solid var(--accent-glow);
+    color: var(--text-on-accent);
+    background: var(--accent);
+  }
+
+  @media (max-width: 850px) {
+    .import-panel__body {
+      grid-template-columns: 1fr;
+    }
+
+    .import-panel__footer {
+      grid-template-columns: 1fr auto auto;
+    }
+
+    .import-footer-actions {
+      grid-column: 2 / -1;
+      flex-wrap: wrap;
+    }
+
+    .import-reason {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+}

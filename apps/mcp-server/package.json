@@ -1,0 +1,58 @@
+{
+  "name": "@ayrical-rf/mcp-server",
+  "version": "0.1.5",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "import": "./dist/index.js"
+    },
+    "./application": {
+      "types": "./src/application.ts",
+      "development": "./src/application.ts",
+      "import": "./dist/application.js"
+    },
+    "./hosted": {
+      "types": "./dist/hosted.d.ts",
+      "workerd": "./src/hosted.ts",
+      "development": "./src/hosted.ts",
+      "import": "./dist/hosted.js"
+    },
+    "./stdio": {
+      "types": "./src/stdio.ts",
+      "development": "./src/stdio.ts",
+      "import": "./dist/stdio.js"
+    }
+  },
+  "scripts": {
+    "generate:agent-guide": "node ../../scripts/generate-agent-guide.mjs",
+    "build": "pnpm generate:agent-guide && node ../../scripts/build-itm-native-helper.mjs && tsc -p tsconfig.build.json && node ../../scripts/bundle-node-esm.mjs --entry src/cli.ts --entry src/index.ts --entry src/application.ts --entry src/stdio.ts --entry src/hosted.ts --outdir dist --external @modelcontextprotocol/sdk/* --external zod --external zod/*",
+    "start": "node dist/cli.js",
+    "test": "vitest run --exclude test/stdio-conformance.test.ts",
+    "test:stdio": "pnpm build && vitest run test/stdio-conformance.test.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.build.json --emitDeclarationOnly"
+  },
+  "dependencies": {
+    "@ayrical-rf/catalog-core": "workspace:*",
+    "@ayrical-rf/catalog-data": "workspace:*",
+    "@ayrical-rf/export-core": "workspace:*",
+    "@ayrical-rf/import-core": "workspace:*",
+    "@ayrical-rf/import-project": "workspace:*",
+    "@ayrical-rf/project-core": "workspace:*",
+    "@ayrical-rf/report-core": "workspace:*",
+    "@ayrical-rf/rf-core": "workspace:*",
+    "@ayrical-rf/rf-project": "workspace:*",
+    "@ayrical-rf/terrain-core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

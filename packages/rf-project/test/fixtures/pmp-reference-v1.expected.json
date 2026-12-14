@@ -1,0 +1,12 @@
+{
+  "derivation": "Python Decimal, 50 decimal digits; exact SI k, independently supplied scalar budget and synthetic airtime policy",
+  "noiseDbm": -100.96488723758829,
+  "interferenceMw": 2e-9,
+  "desiredRslDbm": -55,
+  "sinrDb": 31.81920454045488,
+  "receiverInput264KNoiseDbm": -101.37282794787954,
+  "receiverInput554KNoiseDbm": -98.15376956929356,
+  "airtimeFractions": [0.125, 0.625],
+  "throughputContributionsMbps": [10, 50],
+  "aggregateThroughputMbps": 60
+}

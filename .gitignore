@@ -1,0 +1,42 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+target/
+apps/cli/native/
+apps/mcp-server/native/
+*.log
+tmp/
+.artifacts/
+cli-release/
+mcpb-release/
+
+# Agent harness state is per-developer, not shared. Biome ignores these paths
+# too (biome.json files.includes), so `pnpm lint` stays clean with an agent
+# harness installed. `.claude/worktrees/` also holds nested checkouts whose own
+# biome.json would otherwise collide with this one.
+.claude/
+.mcp.json
+
+# Signing keys and local application data
+*.p12
+*.pfx
+*.key
+*.mobileprovision
+local-data/
+LINKPlannerSetup*.exe
+
+# Local server data and planning files
+/data/
+/apps/server/data/
+*.rfstudio
+*.rfstudio.json
+*.rfstudio-terrain
+*.lpp
+*.kmz
+*.kml
+!packages/import-core/test/fixtures/**/*.lpp
+!packages/import-core/test/fixtures/**/*.kml

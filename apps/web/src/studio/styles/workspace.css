@@ -1,0 +1,287 @@
+@scope (.studio) {
+  /* workspace.css — carved from the former monolithic styles.css (item 15). Tokens-only. */
+
+  /* Variable-driven grid (item 21). Five columns — panel / splitter / map /
+ * splitter / panel — and three rows — map / splitter / profile. Every track that
+ * a user can resize or collapse is a custom property set inline by
+ * useWorkspaceLayout; collapsed panels shrink to a rail, never display:none.
+ * The fallbacks reproduce the previous fixed layout before React hydrates. */
+  .workspace {
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    grid-template-columns:
+      var(--explorer-track, 266px)
+      var(--split-a, 6px)
+      minmax(360px, 1fr)
+      var(--split-b, 6px)
+      var(--inspector-track, 336px);
+    grid-template-rows:
+      minmax(300px, 1fr)
+      var(--profile-split, 0px)
+      var(--profile-track, 0px);
+    overflow: hidden;
+    transition:
+      grid-template-columns var(--layout-anim, 0ms) var(--ease-out),
+      grid-template-rows var(--layout-anim, 0ms) var(--ease-out);
+  }
+  /* 1:1 pointer/keyboard resize — no easing while actively dragging a splitter. */
+  .workspace.is-resizing {
+    transition: none;
+  }
+
+  .topology-panel {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--line-strong);
+    background: var(--panel);
+    overflow: hidden;
+    z-index: 5;
+  }
+  .panel-heading {
+    height: 65px;
+    flex: 0 0 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px 0 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .panel-heading h2,
+  .inspector-title h2,
+  .popover-heading h3 {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-lg);
+    line-height: 1.2;
+  }
+  .panel-heading__actions {
+    display: flex;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 auto;
+    border: 1px solid var(--hairline-white);
+    border-radius: 50%;
+  }
+  /* #124: the two states differed by hue alone, so a colour-blind user could not read
+ * them (WCAG 1.4.1). They now differ by FILL: an existing site is a solid disc, a
+ * planned one is a hollow ring — the same language the map's site markers use, and it
+ * survives greyscale. The mint glow also stays off `planned`: a glow reads as "live"
+ * and this value is derived from the site's tags, nothing is monitored. */
+  .status-dot--online {
+    background: var(--status-ok-text);
+    box-shadow: 0 0 7px var(--status-ok-glow);
+  }
+  .status-dot--planned {
+    border: 2px solid var(--site-planned-ring);
+    background: transparent;
+  }
+  .link-swatch {
+    width: 15px;
+    height: 2px;
+    flex: 0 0 auto;
+    background: var(--accent);
+    box-shadow: 0 0 6px var(--accent-glow);
+  }
+  .topology-summary {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border-top: 1px solid var(--line);
+    background: var(--overlay-soft);
+  }
+  .topology-summary__icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .topology-summary strong,
+  .topology-summary span {
+    display: block;
+  }
+  .topology-summary strong {
+    margin-bottom: 3px;
+    color: var(--text);
+    font-size: var(--text-xs);
+  }
+  .topology-summary span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+  }
+
+  /* =====================================================================
+ * Resize splitters (item 21) — WAI-ARIA window-splitter handles.
+ * The container occupies the 6px gutter track; the grip fills it with a
+ * slightly larger hit area, and a collapse chevron rides on top.
+ * =================================================================== */
+  .workspace-splitter {
+    position: relative;
+    z-index: 8;
+  }
+  .workspace-splitter--vertical {
+    grid-row: 1 / -1;
+  }
+  .workspace-splitter--a {
+    grid-column: 2;
+  }
+  .workspace-splitter--b {
+    grid-column: 4;
+  }
+  .workspace-splitter--h {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .workspace-splitter__grip {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .workspace-splitter--vertical .workspace-splitter__grip {
+    inset: 0 -2px;
+    cursor: col-resize;
+  }
+  .workspace-splitter--horizontal .workspace-splitter__grip {
+    inset: -2px 0;
+    cursor: row-resize;
+  }
+  /* The hairline itself — brightens to the interaction accent on hover/focus. */
+  .workspace-splitter__grip::after {
+    content: "";
+    position: absolute;
+    background: var(--line-strong);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+  .workspace-splitter--vertical .workspace-splitter__grip::after {
+    inset: 0 auto 0 50%;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+  .workspace-splitter--horizontal .workspace-splitter__grip::after {
+    inset: 50% 0 auto;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+  .workspace-splitter__grip:hover::after,
+  .workspace-splitter__grip:focus-visible::after {
+    background: var(--accent);
+  }
+  .workspace-splitter__grip:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  /* Collapse chevron — overflows the thin track, revealed on hover/focus. */
+  .workspace-splitter__collapse {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    color: var(--text-faint);
+    background: var(--panel-raised);
+    cursor: pointer;
+    opacity: 0;
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  .workspace-splitter--vertical .workspace-splitter__collapse {
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .workspace-splitter--horizontal .workspace-splitter__collapse {
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+  }
+  .workspace-splitter:hover .workspace-splitter__collapse,
+  .workspace-splitter:focus-within .workspace-splitter__collapse {
+    opacity: 1;
+  }
+  .workspace-splitter__collapse:hover {
+    color: var(--text);
+  }
+  .workspace-splitter__collapse:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+  }
+
+  /* =====================================================================
+ * Collapsed rails (item 21) — never display:none. The side panel keeps its
+ * React state (visibility:hidden), and an always-present rail button — the
+ * reopen affordance — sits over the 36px track.
+ * =================================================================== */
+  .workspace[data-explorer-collapsed="true"] .topology-panel,
+  .workspace[data-inspector-collapsed="true"] .inspector {
+    visibility: hidden;
+  }
+  .workspace-rail {
+    z-index: 9;
+    grid-row: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border: 0;
+    color: var(--text-muted);
+    background: var(--panel);
+    cursor: pointer;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out);
+  }
+  .workspace-rail--explorer {
+    grid-column: 1;
+    border-right: 1px solid var(--line-strong);
+  }
+  .workspace-rail--inspector {
+    grid-column: 5;
+    border-left: 1px solid var(--line-strong);
+  }
+  .workspace-rail:hover {
+    color: var(--text);
+    background: var(--panel-hover);
+  }
+  .workspace-rail:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px;
+  }
+  .workspace-rail__label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+}

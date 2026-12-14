@@ -1,0 +1,96 @@
+@scope (.studio) {
+  /* empty-state.css — the shared EmptyState block (design review A9).
+ *
+ * One shape at three densities. Type only ever moves in whole steps of the
+ * token scale, and nothing here drops below --text-sm: an empty state always
+ * asks the reader to do something, and the token file sets --text-sm as the
+ * floor for anything that does. */
+
+  .empty-block {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .empty-block__icon {
+    display: flex;
+    color: var(--text-faint);
+  }
+  .empty-block__title {
+    margin: 0;
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+  }
+  .empty-block__body {
+    margin: 0;
+    line-height: var(--leading-normal);
+    text-wrap: balance;
+  }
+  .empty-block__action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  /* page — a whole surface with nothing on it. Matches the onboarding card. */
+  .empty-block--page {
+    gap: var(--space-2);
+    padding: var(--space-6);
+  }
+  .empty-block--page .empty-block__icon {
+    margin-bottom: var(--space-2);
+  }
+  .empty-block--page .empty-block__title {
+    font-size: var(--text-xl);
+  }
+  .empty-block--page .empty-block__body {
+    max-width: 46ch;
+    font-size: var(--text-md);
+  }
+  .empty-block--page .empty-block__action {
+    margin-top: var(--space-5);
+  }
+
+  /* panel — a named region inside a panel: inspector, editor form, chart. */
+  .empty-block--panel {
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+  .empty-block--panel .empty-block__icon {
+    margin-bottom: var(--space-1);
+  }
+  .empty-block--panel .empty-block__title {
+    font-size: var(--text-lg);
+  }
+  .empty-block--panel .empty-block__body {
+    max-width: 42ch;
+    font-size: var(--text-sm);
+  }
+  .empty-block--panel .empty-block__action {
+    margin-top: var(--space-3);
+  }
+
+  /* inline — a list inside a popover or drawer came back empty. Left-aligned:
+ * it replaces rows, and rows read from the left. */
+  .empty-block--inline {
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
+    text-align: left;
+  }
+  .empty-block--inline .empty-block__title {
+    font-size: var(--text-sm);
+  }
+  .empty-block--inline .empty-block__body {
+    color: var(--text-faint);
+    font-size: var(--text-sm);
+  }
+  .empty-block--inline .empty-block__action {
+    justify-content: flex-start;
+    margin-top: var(--space-2);
+  }
+}

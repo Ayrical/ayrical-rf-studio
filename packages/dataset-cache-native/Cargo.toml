@@ -1,0 +1,32 @@
+[package]
+name = "rfstudio-dataset-cache"
+version = "0.1.0"
+description = "Shared native cache for explicitly reviewed Ayrical RF Studio regional source datasets"
+edition = "2021"
+rust-version = "1.97.0"
+license = "Apache-2.0"
+
+[lib]
+name = "rfstudio_dataset_cache"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rfstudio-dataset-helper"
+path = "src/bin/rfstudio-dataset-helper.rs"
+
+[dependencies]
+fs2 = "=0.4.3"
+libc = "=0.2.186"
+reqwest = { version = "=0.13.4", default-features = false, features = ["blocking", "rustls"] }
+same-file = "=1.0.6"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.145"
+sha2 = "0.10.9"
+tempfile = "3.27.0"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

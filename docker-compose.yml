@@ -1,0 +1,44 @@
+# Example single-node deployment of the self-hosted Ayrical RF Studio server (docs/self-hosting.md).
+#
+# 1. Create .env next to this file:
+#      RF_STUDIO_PUBLIC_URL=https://studio.example.com
+#      RF_STUDIO_BOOTSTRAP_TOKEN=<openssl rand -base64 32>
+#      # Optional email; without it, administrators hand out invitation links.
+#      # RF_STUDIO_SMTP_URL=smtps://user:password@smtp.example.com:465
+#      # RF_STUDIO_EMAIL_FROM=Ayrical RF Studio <studio@example.com>
+# 2. docker compose up -d --build
+# 3. Bootstrap the owner (docs/self-hosting.md), then remove RF_STUDIO_BOOTSTRAP_TOKEN.
+#
+# Serve it to users over HTTPS through a reverse proxy; the commented Caddy service below does
+# that and obtains certificates automatically. Run exactly one server per data volume.
+services:
+  rf-studio:
+    build: .
+    image: ayrical-rf-studio
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # The reverse proxy reaches the server from Docker's private range (the Caddy service
+      # below, or a host proxy through the loopback port, which arrives from the Docker
+      # gateway). Only those peers' X-Forwarded-For is believed for rate limiting. Remove this
+      # if nothing proxies the server; set your proxy's address if it is elsewhere.
+      RF_STUDIO_TRUSTED_PROXIES: 172.16.0.0/12
+    volumes:
+      - rf-studio-data:/data
+    ports:
+      # Bound to loopback: the proxy is the only public entry point.
+      - "127.0.0.1:8080:8080"
+
+  # caddy:
+  #   image: caddy:2
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   command: caddy reverse-proxy --from studio.example.com --to rf-studio:8080
+  #   volumes:
+  #     - caddy-data:/data
+
+volumes:
+  rf-studio-data:
+  # caddy-data:

@@ -1,0 +1,399 @@
+/* Public surface: landing page, sign-in, and the shell they share. */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: min(100% - 2.5rem, var(--page));
+  margin-inline: auto;
+  padding-block: var(--space-5);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wordmark-text {
+  font-size: var(--text-md);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.wordmark-text span {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+@media (width < 24rem) {
+  .site-header {
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+}
+
+.wordmark:hover {
+  color: var(--ink);
+}
+
+/* ---- hero --------------------------------------------------------------- */
+
+.hero {
+  padding-block: clamp(var(--space-7), 9vw, var(--space-9)) var(--space-7);
+}
+
+.hero__title {
+  max-width: 16ch;
+  margin-block: var(--space-4) var(--space-5);
+  font-size: var(--text-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* The second line drops to the muted ink: one headline, two registers — the
+ * claim and its consequence — without a second type size. */
+.hero__title em {
+  display: block;
+  font-style: normal;
+  color: var(--ink-faint);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* Reserves the row while the origin is identified, so the hero does not jump. */
+.hero__actions[aria-busy="true"] {
+  min-height: 2.75rem;
+}
+
+.hero__note {
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+/* ---- path-profile figure ------------------------------------------------ */
+
+/*
+ * The only illustration on the page, and it is the product's own subject: a
+ * terrain profile with the line of sight and the first Fresnel zone over it.
+ * Drawn in markup rather than shipped as an image so it inherits the theme.
+ */
+.profile {
+  margin-top: clamp(var(--space-7), 8vw, var(--space-8));
+  border-top: 1px solid var(--hairline);
+  padding-top: var(--space-4);
+}
+
+.profile svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.profile figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.key::before {
+  content: "";
+  width: 1.4rem;
+  height: 0;
+  border-top: 1.5px solid currentcolor;
+}
+
+.key--terrain::before {
+  border-top-color: color-mix(in srgb, var(--ink) 34%, transparent);
+}
+
+.key--sight::before {
+  border-top-color: var(--accent);
+}
+
+.key--fresnel::before {
+  border-top-style: dashed;
+  border-top-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+/* ---- pillars --------------------------------------------------- */
+
+.pillars {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  padding-block: var(--space-8);
+}
+
+.pillar {
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.pillar h2 {
+  margin-block: var(--space-4) var(--space-2);
+  font-size: var(--text-md);
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.pillar p {
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+/* ---- datasheet ---------------------------------------------------------- */
+
+.spec {
+  padding-block: var(--space-7) var(--space-8);
+  border-top: 1px solid var(--hairline);
+}
+
+.spec h2 {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.spec > p {
+  margin-bottom: var(--space-5);
+  color: var(--ink-muted);
+}
+
+.spec__list {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+}
+
+.spec__list > dt {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.spec__list > dd {
+  /* Capped so the description column keeps a readable measure on a wide screen
+   * instead of running the full page width. */
+  max-width: 46rem;
+  padding-block: var(--space-4);
+  padding-left: var(--space-5);
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.spec__list code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (width < 40rem) {
+  .spec__list {
+    grid-template-columns: 1fr;
+  }
+
+  .spec__list > dt {
+    padding-bottom: 0;
+  }
+
+  .spec__list > dd {
+    padding-top: var(--space-1);
+    padding-left: 0;
+    border-top: 0;
+  }
+}
+
+/* ---- closing + footer --------------------------------------------------- */
+
+.closing {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--hairline);
+}
+
+.closing h2 {
+  max-width: 20ch;
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.closing p {
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.site-footer {
+  display: grid;
+  gap: var(--space-3);
+  padding-block: var(--space-6) var(--space-8);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+  text-wrap: pretty;
+}
+
+/* ---- sign-in ------------------------------------------------------------ */
+
+/* The same raised navy panel the signed-in app uses, so sign-in, account and
+ * OAuth approval screens read as the front door of the planner. */
+.signin {
+  width: min(100% - 2.5rem, 28rem);
+  margin: clamp(var(--space-6), 10vh, var(--space-9)) auto var(--space-8);
+  padding: var(--space-6);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+@media (width < 30rem) {
+  .signin {
+    width: min(100% - 1.5rem, 28rem);
+    padding: var(--space-5);
+  }
+}
+
+.signin h1 {
+  margin-block: var(--space-3) var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.signin__intro {
+  margin-bottom: var(--space-6);
+  color: var(--ink-muted);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.field > span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.field input {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  background: var(--surface-sunken);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field input:focus-visible {
+  border-color: var(--accent);
+}
+
+.signin form > .button {
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+/* Approve / Deny on the OAuth approval screens. */
+.signin .button + .button {
+  margin-left: var(--space-2);
+}
+
+.signin__provisioning {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--text-sm);
+  color: var(--ink-faint);
+}
+
+/* Client-supplied identity stays readable and isolated from surrounding labels. */
+.authorization-details {
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+}
+
+.authorization-details h2,
+.authorization-details dd {
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.authorization-details > p {
+  margin-block: var(--space-3);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+
+.authorization-details dt {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.authorization-details dd {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+/* Email account flows share the sign-in form and document security boundary. */
+.account-page > .notice,
+.account-page > [role="status"],
+.account-page > a.button,
+.account-page > button.button,
+.account-page > p:not(.kicker) {
+  margin-block: var(--space-4);
+}
+.account-page__actions {
+  margin-top: var(--space-5);
+}
+.account-page__details {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  margin-block: var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.account-page__details dt {
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}

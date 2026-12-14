@@ -1,0 +1,197 @@
+@scope (.studio) {
+  /* responsive.css — carved from the former monolithic styles.css (item 15). Tokens-only. */
+  @media (max-width: 1450px) {
+    .app-header {
+      grid-template-columns: 170px minmax(140px, 0.7fr) minmax(125px, 0.6fr) minmax(170px, 1fr) auto;
+    }
+    .brand {
+      padding: 0 13px;
+    }
+    .brand__product,
+    .sync-state span {
+      display: none;
+    }
+    .header-actions {
+      gap: 4px;
+      padding: 0 8px;
+    }
+    .export-header-button,
+    .share-button {
+      width: 30px;
+      justify-content: center;
+      padding: 0;
+      font-size: 0;
+    }
+    .save-as-button {
+      display: none;
+    }
+    /* Workspace column widths are now user-resizable (item 21) with clamps in
+   * useWorkspaceLayout — no fixed breakpoint override needed. The profile tray's
+   * chart|results split used to be re-cut here too, but the tray is sized by the
+   * map track, not the viewport: window width says nothing about how much room
+   * the splitters left it, so the override both under- and over-corrected and
+   * overflowed the cell (#274). profile.css now sizes it from the tray itself. */
+  }
+
+  @media (max-width: 1020px) {
+    .app-header {
+      grid-template-columns: 170px minmax(135px, 0.7fr) minmax(130px, 0.6fr) minmax(220px, 1fr) auto;
+    }
+    .brand__wordmark {
+      font-size: var(--text-xs);
+    }
+    .header-actions .undo-group,
+    .header-secondary {
+      display: none;
+    }
+    /* The inspector no longer vanishes below 1020px (item 21): it stays resizable
+   * and collapses to a rail, so the reopen affordance always exists. */
+  }
+
+  @media (max-width: 760px) {
+    :scope {
+      overflow: auto;
+    }
+    .app-shell {
+      min-height: 100%;
+      height: auto;
+    }
+    .app-header {
+      position: sticky;
+      top: 0;
+      grid-template-columns: auto 1fr auto;
+      padding: 0 8px;
+    }
+    .brand {
+      border: 0;
+      padding: 0 6px;
+    }
+    .brand__wordmark,
+    .project-switcher,
+    .scenario-switcher {
+      display: none;
+    }
+    .command-bar {
+      grid-column: 2;
+    }
+    .share-button {
+      width: 31px;
+      padding: 0;
+      justify-content: center;
+      font-size: 0;
+    }
+    .save-as-button {
+      display: none;
+    }
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+    }
+    /* Stacked layout ignores the desktop resize/collapse chrome: splitters and
+   * rails hide (the collapsed-panel override sits at the end of this block, after
+   * the single-class rules, to keep specificity ascending). */
+    .workspace-splitter,
+    .workspace-rail {
+      display: none;
+    }
+    .inspector {
+      order: 4;
+      min-height: 260px;
+    }
+    .topology-panel {
+      order: 2;
+      min-height: 280px;
+      border-top: 1px solid var(--line);
+      border-right: 0;
+    }
+    .map-workspace {
+      order: 1;
+      height: 55vh;
+      flex: none;
+      min-height: 55vh;
+    }
+    .profile-tray {
+      order: 3;
+      min-height: 206px;
+      grid-template-rows: 42px auto;
+    }
+    .profile-tray.is-collapsed {
+      min-height: 42px;
+    }
+    .map-tools {
+      left: 8px;
+      right: 8px;
+      overflow-x: auto;
+      transform: none;
+    }
+    .map-tools button span {
+      display: none;
+    }
+    .layers-popover {
+      left: 8px;
+      right: 8px;
+      width: auto;
+      transform: none;
+    }
+    .offline-panel,
+    .scenario-popover {
+      left: 8px;
+      right: 8px;
+      width: auto;
+    }
+    .scenario-popover {
+      bottom: 8px;
+    }
+    .profile-tabs {
+      overflow-x: auto;
+    }
+    .profile-tabs__views {
+      flex-shrink: 0;
+    }
+    .profile-status-pill {
+      display: none;
+    }
+    .profile-content {
+      grid-template-columns: 1fr;
+      height: auto;
+    }
+    .profile-chart {
+      min-height: 148px;
+      border-right: 0;
+    }
+    .profile-results {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      overflow: visible;
+    }
+    /* A collapsed panel becomes visible again when stacked, so nothing is
+   * unreachable on a narrow window (higher specificity, placed last). */
+    .workspace[data-explorer-collapsed="true"] .topology-panel,
+    .workspace[data-inspector-collapsed="true"] .inspector {
+      visibility: visible;
+    }
+  }
+
+  /* Reduced motion (item 22) — the guard that finally bites. A bare `* { transition:
+ * none }` loses to any class-based transition on specificity, so component motion
+ * escaped it; `!important` on the duration/iteration properties overrides
+ * regardless of specificity while leaving the end state intact. Individual sheets
+ * (feedback.css, TerrainDatasetPanel.css) still refine specific frozen states. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto;
+      /* !important is the point: it must override higher-specificity component
+     * transitions/animations that a bare universal selector loses to. This is the
+     * standard reduced-motion reset, not a cascade smell. */
+      /* biome-ignore lint/complexity/noImportantStyles: reduced-motion reset must win over any component transition regardless of specificity */
+      transition-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: reduced-motion reset must win over any component animation regardless of specificity */
+      animation-duration: 0.01ms !important;
+      /* biome-ignore lint/complexity/noImportantStyles: stops infinite animations (spinners, progress) under reduced motion */
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

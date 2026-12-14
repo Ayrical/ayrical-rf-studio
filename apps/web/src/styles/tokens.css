@@ -1,0 +1,63 @@
+/*
+ * Ayrical RF Studio (web) — public-surface design tokens
+ * ===================================================
+ * The landing page, sign-in, account and OAuth approval pages. A deliberately
+ * small token set that carries the same Ayrical RF Studio brand palette as the signed-in
+ * app (studio/styles/tokens.css): the navy surface ramp, Sky as the interaction
+ * accent, brand green reserved for "healthy / live", and IBM Plex.
+ *
+ * Dark only. People move from these pages straight into the planner, which is
+ * dark because the map is; a light sign-in in front of it read as a second
+ * product. The values mirror the planner tokens so the two never drift apart
+ * visibly: --paper = --nv-950, --surface = --nv-900, ink = --ink-100/300/400.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --paper: #05131f;
+  --surface: #08203a;
+  --surface-sunken: #041019;
+  --ink: #eef4f9;
+  --ink-muted: #b8cadb;
+  /* Kickers and units sit at 11px: 7.5:1 on --paper, 6.5:1 on --surface. */
+  --ink-faint: #8ea6bd;
+  --hairline: rgb(142 166 189 / 18%);
+  --hairline-strong: rgb(142 166 189 / 60%);
+
+  /* Sky is interaction; green means "healthy / live", never "clickable". */
+  --accent: #53d6ed;
+  --accent-hover: #9ce6f5;
+  --on-accent: #05131f;
+  --good: #93c236;
+  --amber: #f0bc68;
+  --danger: #f0a39b;
+
+  --font-sans:
+    "IBM Plex Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", monospace;
+
+  /* Type scale. The display size is fluid; everything else is fixed so that
+   * tables and labels never reflow mid-scroll. */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.875rem;
+  --text-display: clamp(2.5rem, 6.2vw, 4.75rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --measure: 34rem;
+  --page: 72rem;
+  --radius: 3px;
+}

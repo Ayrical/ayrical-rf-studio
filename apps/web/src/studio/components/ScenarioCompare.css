@@ -1,0 +1,351 @@
+@scope (.studio) {
+  /* Scenario workbench (item 13) — colocated, tokens-only. The base .scenario-popover /
+   .scenario-grid / .scenario-card rules live in styles/map.css; this sheet adds the
+   two-tab workbench, the compare table, and the transition confirm. */
+
+  .scenario-popover.scenario-workbench {
+    /* Review tables need the window, not the space left between the side panels. */
+    position: fixed;
+    inset: 70px auto auto 50%;
+    transform: translateX(-50%);
+    width: min(1040px, calc(100vw - 48px));
+    max-height: calc(100vh - 94px);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: clip;
+  }
+  .scenario-workbench > .popover-heading,
+  .scenario-workbench__tabs {
+    flex-shrink: 0;
+  }
+  .scenario-workbench > [role="tabpanel"] {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .scenario-workbench__tabs {
+    display: flex;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+  .scenario-workbench__tabs button {
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-faint);
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+  .scenario-workbench__tabs button:hover {
+    color: var(--text);
+  }
+  .scenario-workbench__tabs button.is-active {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .scenario-card__governance {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+  }
+  .scenario-card__rename-toggle {
+    margin-left: var(--space-2);
+    padding: 2px;
+    color: var(--text-faint);
+    vertical-align: middle;
+  }
+  .scenario-card__rename-toggle:hover {
+    color: var(--accent);
+  }
+  .scenario-card__rename {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+  .scenario-card__rename input {
+    flex: 1;
+    min-width: 0;
+  }
+  .scenario-card__rename-error {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--status-danger-text);
+  }
+
+  /* Compare tab */
+  .scenario-compare {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-height: 0;
+    overflow: auto;
+  }
+  .scenario-compare__pickers {
+    display: flex;
+    align-items: end;
+    gap: var(--space-3);
+    color: var(--text-faint);
+  }
+  .scenario-compare__pickers label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .scenario-compare__hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .scenario-compare__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  .scenario-compare__table caption {
+    text-align: left;
+  }
+  .scenario-compare__table th[scope="col"] {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    text-align: left;
+    font-weight: 500;
+  }
+  .scenario-compare__table th[scope="rowgroup"] {
+    padding: var(--space-2);
+    border-top: 1px solid var(--line);
+    color: var(--text);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 500;
+  }
+  .scenario-compare__link-name {
+    display: block;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+  .scenario-compare__presence {
+    display: block;
+    margin-top: 2px;
+    color: var(--status-warn-text);
+    font-size: var(--text-xs);
+  }
+  .scenario-compare__cell {
+    padding: var(--space-2);
+    vertical-align: top;
+    color: var(--text);
+  }
+  .scenario-compare__group .scenario-compare__cell {
+    border-top: 1px solid var(--line);
+  }
+  .scenario-compare__cell small {
+    display: block;
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+  }
+  .scenario-compare__cell .pill {
+    margin-top: 2px;
+  }
+  .scenario-compare__cell--absent {
+    color: var(--text-faint);
+  }
+  .scenario-compare__cell--unrecorded span {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+  .scenario-compare__cell--unrecorded button {
+    display: block;
+    margin-top: var(--space-1);
+    padding: 2px var(--space-2);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-sm);
+    background: var(--accent-tint);
+    color: var(--accent-text);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+  .scenario-compare__cell--unrecorded button:hover {
+    background: var(--accent-tint-strong);
+  }
+  .scenario-compare__delta {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .scenario-compare__delta small {
+    color: var(--text-faint);
+  }
+  .scenario-compare__legend {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .scenario-compare__ambiguous {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--status-warn-border);
+    border-radius: var(--radius-md);
+    background: var(--status-warn-tint);
+  }
+  .scenario-compare__ambiguous h5 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .scenario-compare__ambiguous ul {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .scenario-compare__ambiguous li {
+    display: grid;
+    gap: 2px;
+    overflow-wrap: anywhere;
+    font-size: var(--text-xs);
+  }
+  .scenario-compare__ambiguous li span {
+    color: var(--text-muted);
+  }
+
+  .scenario-compare__diffs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-3);
+  }
+  .scenario-diff h5 {
+    margin: 0 0 var(--space-1);
+    color: var(--text);
+    font-size: var(--text-sm);
+  }
+  .scenario-diff__count {
+    color: var(--text-faint);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+  .scenario-diff dl {
+    margin: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .scenario-diff dt {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+  .scenario-diff dd {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-xs);
+  }
+
+  /* Transition confirm */
+  .scenario-confirm {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--status-warn-border);
+    border-radius: var(--radius-md);
+    background: var(--status-warn-tint);
+  }
+  .scenario-confirm strong {
+    color: var(--text);
+    font-size: var(--text-md);
+  }
+  .scenario-confirm p {
+    margin: var(--space-1) 0 var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+  .scenario-confirm label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+  .scenario-confirm__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+  }
+
+  .scenario-merge-review {
+    margin-block: var(--space-3);
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+  .scenario-merge-review__record {
+    margin-block: 12px;
+  }
+  .scenario-merge-review__record summary {
+    cursor: pointer;
+    padding-block: 8px;
+  }
+  .scenario-merge-review__confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-block: var(--space-4);
+  }
+  .scenario-merge-review td,
+  .scenario-merge-review th {
+    overflow-wrap: anywhere;
+  }
+
+  .scenario-merge-review h4 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+  }
+  .scenario-merge-review p {
+    margin-block: var(--space-2);
+  }
+  .scenario-merge-review button {
+    min-height: 30px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--text-muted);
+    background: var(--overlay-soft);
+    font: inherit;
+    cursor: pointer;
+  }
+  .scenario-merge-review button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .scenario-merge-review button.primary-button {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  /* Field evidence can contain long identifiers and multiline operator notes. */
+  .scenario-field-table {
+    table-layout: fixed;
+  }
+  .scenario-field-table td,
+  .scenario-field-table th {
+    padding: var(--space-2);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .scenario-field-table td {
+    white-space: pre-wrap;
+  }
+}

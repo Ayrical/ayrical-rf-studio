@@ -1,0 +1,96 @@
+diff --git a/lib/bitreader.js b/lib/bitreader.js
+--- a/lib/bitreader.js
++++ b/lib/bitreader.js
+@@ -84,11 +84,13 @@
+ 
+ // reads 6 bytes worth of data using the read method
+ BitReader.prototype.pi = function() {
+-  var buf = new Buffer(6), i;
++  var buf = new Uint8Array(6), i;
+   for (i = 0; i < buf.length; i++) {
+     buf[i] = this.read(8);
+   }
+-  return buf.toString('hex');
++  return Array.prototype.map.call(buf, function(byte) {
++    return ('0' + byte.toString(16)).slice(-2);
++  }).join('');
+ };
+ 
+ module.exports = BitReader;
+diff --git a/lib/index.js b/lib/index.js
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -105,7 +105,7 @@
+ /* XXX micro-bunzip uses (inputStream, inputBuffer, len) as arguments */
+ Bunzip.prototype._start_bunzip = function(inputStream, outputStream) {
+   /* Ensure that file starts with "BZh['1'-'9']." */
+-  var buf = new Buffer(4);
++  var buf = new Uint8Array(4);
+   if (inputStream.read(buf, 0, 4) !== 4 ||
+       String.fromCharCode(buf[0], buf[1], buf[2]) !== 'BZh')
+     _throw(Err.NOT_BZIP_DATA, 'bad magic');
+@@ -152,7 +152,7 @@
+      values were present.  We make a translation table to convert the symbols
+      back to the corresponding bytes. */
+   var t = reader.read(16);
+-  var symToByte = new Buffer(256), symTotal = 0;
++  var symToByte = new Uint8Array(256), symTotal = 0;
+   for (i = 0; i < 16; i++) {
+     if (t & (1 << (0xF - i))) {
+       var o = i * 16;
+@@ -175,11 +175,11 @@
+   if (nSelectors === 0)
+     _throw(Err.DATA_ERROR);
+ 
+-  var mtfSymbol = new Buffer(256);
++  var mtfSymbol = new Uint8Array(256);
+   for (i = 0; i < groupCount; i++)
+     mtfSymbol[i] = i;
+ 
+-  var selectors = new Buffer(nSelectors); // was 32768...
++  var selectors = new Uint8Array(nSelectors); // was 32768...
+ 
+   for (i = 0; i < nSelectors; i++) {
+     /* Get next value */
+@@ -194,7 +194,7 @@
+   var symCount = symTotal + 2;
+   var groups = [], hufGroup;
+   for (j = 0; j < groupCount; j++) {
+-    var length = new Buffer(symCount), temp = new Uint16Array(MAX_HUFCODE_BITS + 1);
++    var length = new Uint8Array(symCount), temp = new Uint16Array(MAX_HUFCODE_BITS + 1);
+     /* Read huffman code lengths for each symbol.  They're stored in
+        a way similar to mtf; record a starting value for the first symbol,
+        and an offset from the previous value for everys symbol after that. */
+@@ -462,7 +462,7 @@
+   var resizeOk = true;
+   if (output) {
+     if (typeof(output)==='number') {
+-      outputStream.buffer = new Buffer(output);
++      outputStream.buffer = Buffer.alloc(output);
+       resizeOk = false;
+     } else if ('writeByte' in output) {
+       return output;
+@@ -471,12 +471,12 @@
+       resizeOk = false;
+     }
+   } else {
+-    outputStream.buffer = new Buffer(16384);
++    outputStream.buffer = Buffer.alloc(16384);
+   }
+   outputStream.pos = 0;
+   outputStream.writeByte = function(_byte) {
+     if (resizeOk && this.pos >= this.buffer.length) {
+-      var newBuffer = new Buffer(this.buffer.length*2);
++      var newBuffer = Buffer.alloc(this.buffer.length*2);
+       this.buffer.copy(newBuffer);
+       this.buffer = newBuffer;
+     }
+@@ -487,7 +487,7 @@
+     if (this.pos !== this.buffer.length) {
+       if (!resizeOk)
+         throw new TypeError('outputsize does not match decoded input');
+-      var newBuffer = new Buffer(this.pos);
++      var newBuffer = Buffer.alloc(this.pos);
+       this.buffer.copy(newBuffer, 0, 0, this.pos);
+       this.buffer = newBuffer;
+     }

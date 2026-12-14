@@ -1,0 +1,29 @@
+{
+  "name": "@ayrical-rf/terrain-core",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ayrical-rf/import-core": "workspace:*",
+    "@ayrical-rf/map-core": "workspace:*",
+    "geotiff": "3.0.5",
+    "pako": "2.2.0"
+  },
+  "devDependencies": {
+    "@types/pako": "2.0.4",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

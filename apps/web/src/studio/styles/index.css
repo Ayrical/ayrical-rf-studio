@@ -1,0 +1,21 @@
+/* Cascade composition for the desktop app. Import order IS the cascade order —
+ * tokens and primitives first, then areas in source order, responsive last.
+ * Loaded once from main.tsx. Per-component leaf sheets (e.g. TerrainDatasetPanel.css)
+ * stay colocated with their component. */
+@import "./tokens.css";
+@import "./primitives.css";
+@import "./chrome.css";
+@import "./empty-state.css";
+@import "./base.css";
+@import "./export.css";
+@import "./import.css";
+@import "./entity-editor.css";
+@import "./shell.css";
+@import "./workspace.css";
+@import "./map.css";
+@import "./inspector.css";
+@import "./profile.css";
+@import "./history.css";
+@import "./command-palette.css";
+@import "./feedback.css";
+@import "./responsive.css";

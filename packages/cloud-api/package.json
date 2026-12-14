@@ -1,0 +1,27 @@
+{
+  "name": "@ayrical-rf/cloud-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./instance": "./src/instance.ts"
+  },
+  "scripts": {
+    "generate:openapi": "vite-node scripts/generate-openapi.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ayrical-rf/collaboration-core": "workspace:*",
+    "@ayrical-rf/project-core": "workspace:*",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.2",
+    "vite-node": "^3.2.4",
+    "vitest": "^3.2.4"
+  },
+  "license": "Apache-2.0"
+}

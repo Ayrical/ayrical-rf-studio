@@ -1,0 +1,29 @@
+{
+  "name": "@ayrical-rf/itm-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:wasm": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "smoke:build": "vite build --config test/vite.config.ts",
+    "smoke:browser": "node scripts/browser-smoke.mjs",
+    "test:wasm": "vitest run test/engine.test.ts",
+    "test": "vitest run test/client.test.ts"
+  },
+  "dependencies": {
+    "@ayrical-rf/rf-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.2",
+    "vite": "^6.0.7",
+    "vitest": "^3.2.4",
+    "playwright": "1.62.1"
+  },
+  "license": "Apache-2.0"
+}

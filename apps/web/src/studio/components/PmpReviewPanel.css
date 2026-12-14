@@ -1,0 +1,48 @@
+@scope (.studio) {
+  .pmp-review {
+    width: min(1080px, 96vw);
+  }
+  .pmp-review__section {
+    padding: var(--space-4);
+    border-top: 1px solid var(--line-faint);
+  }
+  .pmp-review__section h3,
+  .pmp-review__section h4 {
+    margin: 0 0 var(--space-3);
+  }
+  .pmp-review__section p,
+  .pmp-review__section li,
+  .pmp-review__section dl {
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+  }
+  .pmp-review__scroll {
+    overflow: auto;
+  }
+  .pmp-review table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  .pmp-review caption {
+    text-align: left;
+    color: var(--text-muted);
+    padding: var(--space-2) 0;
+  }
+  .pmp-review th,
+  .pmp-review td {
+    text-align: left;
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--line-faint);
+  }
+  .pmp-review details {
+    margin-top: var(--space-4);
+    overflow-wrap: anywhere;
+  }
+  .pmp-review dt {
+    font-weight: var(--weight-semibold);
+  }
+  .pmp-review dd {
+    margin: 0 0 var(--space-2);
+  }
+}

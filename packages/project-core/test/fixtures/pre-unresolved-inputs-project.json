@@ -1,0 +1,313 @@
+{
+  "format": "rfstudio.portable-project",
+  "formatVersion": 6,
+  "snapshots": [
+    {
+      "checksum": "fnv1a64:80938e953c09ebc2",
+      "createdAt": "2026-07-14T16:00:00.000Z",
+      "revision": 0,
+      "state": {
+        "devices": [],
+        "equipment": [],
+        "interfaces": [],
+        "ipAddresses": [],
+        "ipPrefixes": [],
+        "project": {
+          "createdAt": "2026-07-14T16:00:00.000Z",
+          "id": "project:legacy-rf",
+          "lifecycleState": "proposed",
+          "name": "Legacy RF",
+          "tags": [],
+          "updatedAt": "2026-07-14T16:00:00.000Z"
+        },
+        "rfCalculations": [
+          {
+            "calculatedAt": "2026-07-14T16:00:00.000Z",
+            "dependencyFingerprint": "sha256:136457efee0c8c679e6c531447db6c7462dcae9299cbc7fb10b6ee37cbb59f6b",
+            "designId": "design:ab",
+            "designRevision": 1,
+            "id": "calculation:ab",
+            "inputChecksum": "sha256:e728d550832ff8d000b198f570e8f9a72f0b73bbba29a39e8c534934c8694558",
+            "inputs": { "distanceMeters": 14000, "frequencyHz": 11000000000 },
+            "missingInputs": [],
+            "model": {
+              "id": "free-space-path-loss",
+              "implementation": "fixture",
+              "version": "1.0.0"
+            },
+            "outputs": { "pathLossDb": 136.2 },
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "recordVersion": 2,
+            "references": [],
+            "rfLinkId": "link:ab",
+            "scenarioId": "baseline",
+            "status": "complete",
+            "warnings": []
+          }
+        ],
+        "rfDesigns": [
+          {
+            "dependencyFingerprint": "sha256:136457efee0c8c679e6c531447db6c7462dcae9299cbc7fb10b6ee37cbb59f6b",
+            "endpointA": { "antenna": { "heightAglM": 30 }, "radio": {} },
+            "endpointB": { "antenna": { "heightAglM": 24 }, "radio": {} },
+            "id": "design:ab",
+            "missingInputs": [],
+            "name": "A-B design",
+            "path": { "channelWidthMHz": 40, "distanceKm": 14, "frequencyMHz": 11000 },
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "recordVersion": 2,
+            "references": [],
+            "requestedModels": ["free-space-path-loss"],
+            "revision": 1,
+            "rfLinkId": "link:ab",
+            "scenarioId": "baseline",
+            "status": "ready"
+          }
+        ],
+        "rfLinks": [
+          {
+            "channelWidthMHz": 40,
+            "endpointA": { "antennaHeightM": 30, "siteId": "site:a" },
+            "endpointB": { "antennaHeightM": 24, "siteId": "site:b" },
+            "frequencyMHz": 11000,
+            "id": "link:ab",
+            "kind": "licensed-microwave",
+            "name": "A-B",
+            "polarization": "vertical",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "state": "proposed",
+            "targetAvailabilityPercent": 99.999
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "baseline",
+            "name": "Baseline",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "state": "draft"
+          }
+        ],
+        "schemaVersion": 3,
+        "sites": [
+          {
+            "id": "site:a",
+            "location": { "latitude": 35, "longitude": -106 },
+            "name": "A",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "tags": []
+          },
+          {
+            "id": "site:b",
+            "location": { "latitude": 35.1, "longitude": -106.1 },
+            "name": "B",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "tags": []
+          }
+        ]
+      }
+    },
+    {
+      "checksum": "fnv1a64:472d46ef8d01b868",
+      "createdAt": "2026-07-14T16:00:00.000Z",
+      "revision": 1,
+      "state": {
+        "devices": [],
+        "equipment": [],
+        "interfaces": [],
+        "ipAddresses": [],
+        "ipPrefixes": [],
+        "project": {
+          "createdAt": "2026-07-14T16:00:00.000Z",
+          "id": "project:legacy-rf",
+          "lifecycleState": "proposed",
+          "name": "Legacy RF",
+          "tags": [],
+          "updatedAt": "2026-07-14T16:00:00.000Z"
+        },
+        "rfCalculations": [
+          {
+            "calculatedAt": "2026-07-14T16:00:00.000Z",
+            "dependencyFingerprint": "sha256:136457efee0c8c679e6c531447db6c7462dcae9299cbc7fb10b6ee37cbb59f6b",
+            "designId": "design:ab",
+            "designRevision": 1,
+            "id": "calculation:ab",
+            "inputChecksum": "sha256:e728d550832ff8d000b198f570e8f9a72f0b73bbba29a39e8c534934c8694558",
+            "inputs": { "distanceMeters": 14000, "frequencyHz": 11000000000 },
+            "missingInputs": [],
+            "model": {
+              "id": "free-space-path-loss",
+              "implementation": "fixture",
+              "version": "1.0.0"
+            },
+            "outputs": { "pathLossDb": 136.2 },
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "recordVersion": 2,
+            "references": [],
+            "rfLinkId": "link:ab",
+            "scenarioId": "baseline",
+            "status": "complete",
+            "warnings": []
+          }
+        ],
+        "rfDesigns": [
+          {
+            "dependencyFingerprint": "sha256:136457efee0c8c679e6c531447db6c7462dcae9299cbc7fb10b6ee37cbb59f6b",
+            "endpointA": { "antenna": { "heightAglM": 30 }, "radio": {} },
+            "endpointB": { "antenna": { "heightAglM": 24 }, "radio": {} },
+            "id": "design:ab",
+            "missingInputs": [],
+            "name": "A-B design",
+            "path": { "channelWidthMHz": 40, "distanceKm": 14, "frequencyMHz": 11000 },
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "recordVersion": 2,
+            "references": [],
+            "requestedModels": ["free-space-path-loss"],
+            "revision": 1,
+            "rfLinkId": "link:ab",
+            "scenarioId": "baseline",
+            "status": "ready"
+          }
+        ],
+        "rfLinks": [
+          {
+            "channelWidthMHz": 40,
+            "endpointA": { "antennaHeightM": 30, "siteId": "site:a" },
+            "endpointB": { "antennaHeightM": 24, "siteId": "site:b" },
+            "frequencyMHz": 11000,
+            "id": "link:ab",
+            "kind": "licensed-microwave",
+            "name": "A-B",
+            "polarization": "vertical",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "state": "proposed",
+            "targetAvailabilityPercent": 99.999
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "baseline",
+            "name": "Baseline",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "state": "draft"
+          }
+        ],
+        "schemaVersion": 3,
+        "sites": [
+          {
+            "id": "site:a",
+            "location": { "latitude": 35, "longitude": -106 },
+            "name": "A renamed",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "tags": []
+          },
+          {
+            "id": "site:b",
+            "location": { "latitude": 35.1, "longitude": -106.1 },
+            "name": "B",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "tags": []
+          }
+        ]
+      },
+      "transactionId": "tx:rename"
+    }
+  ],
+  "transactions": [
+    {
+      "actorId": "user:rf-engineer",
+      "actorType": "human",
+      "baseRevision": 0,
+      "chainChecksum": "fnv1a64:b781b9644c917f45",
+      "commandChecksum": "fnv1a64:93e8959e7481c968",
+      "committedRevision": 1,
+      "events": [
+        {
+          "after": {
+            "id": "site:a",
+            "location": { "latitude": 35, "longitude": -106 },
+            "name": "A renamed",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "tags": []
+          },
+          "before": {
+            "id": "site:a",
+            "location": { "latitude": 35, "longitude": -106 },
+            "name": "A",
+            "provenance": {
+              "actorId": "user:rf-engineer",
+              "method": "manual",
+              "recordedAt": "2026-07-14T16:00:00.000Z"
+            },
+            "scenarioId": "baseline",
+            "tags": []
+          },
+          "entityType": "site",
+          "type": "entity.upserted"
+        }
+      ],
+      "expectedRevision": 0,
+      "id": "tx:rename",
+      "occurredAt": "2026-07-14T16:00:00.000Z",
+      "reason": "Rename the first site"
+    }
+  ]
+}
