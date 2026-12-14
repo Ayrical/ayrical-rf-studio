@@ -33,32 +33,32 @@
     /* ======================================================================
    * TIER 1 — PRIMITIVES  (do not reference outside this file)
    * ==================================================================== */
-    --nv-950: #05131f; /* app background */
-    --nv-900: #08203a; /* default panel */
-    --nv-850: #0b2a49; /* raised panel */
-    --nv-800: #0f3559; /* hover */
-    --nv-700: #16456f; /* active, meters */
+    --nv-950: #081e1b; /* app background */
+    --nv-900: #102d29; /* default panel */
+    --nv-850: #173832; /* raised panel */
+    --nv-800: #1c443c; /* hover */
+    --nv-700: #1e4c42; /* active, meters */
     /* Chrome planes, interpolated on the same hue so they read as deliberate
    * layers against the ramp. */
-    --nv-header: #041019;
-    --nv-footer: #061a2e;
-    --nv-modal: #0a2340;
-    --nv-tray: #071b31;
-    --nv-input: #0a2541;
+    --nv-header: #061815;
+    --nv-footer: #0b2622;
+    --nv-modal: #12322d;
+    --nv-tray: #0e2723;
+    --nv-input: #0c2924;
 
-    /* Hairlines: blue-gray ink (#8ea6bd) at three strengths. `--line-control` is
+    /* Hairlines: sage ink (#a1bbb1) at three strengths. `--line-control` is
    * the one that must meet 3:1 against the panels a control sits on. */
-    --hairline: rgba(142, 166, 189, 0.16);
-    --hairline-strong: rgba(142, 166, 189, 0.3);
-    --hairline-faint: rgba(142, 166, 189, 0.08);
-    --hairline-control: rgba(142, 166, 189, 0.6);
+    --hairline: rgba(161, 187, 177, 0.16);
+    --hairline-strong: rgba(161, 187, 177, 0.3);
+    --hairline-faint: rgba(161, 187, 177, 0.08);
+    --hairline-control: rgba(161, 187, 177, 0.6);
 
-    --brand-sky: #53d6ed;
-    --brand-sky-soft: #9ce6f5;
+    --brand-mint: #87e0c5;
+    --brand-mint-soft: #b7f4dc;
     --brand-green-bright: #93c236;
 
     /* Status hues outside the brand set, so warning/danger/info never read as
-   * brand decoration or as the Sky interaction accent. */
+   * brand decoration or as the mint interaction accent. */
     --amber-400: #f0bc68;
     --amber-300: #d8b77f;
     --tan-400: #c2a36d;
@@ -68,12 +68,12 @@
     --salmon-600: #ffaaa0;
     --violet-300: #b8a9f0;
 
-    /* Text ink ramp — contrast on --nv-900 (panel): 14.8 / 9.8 / 6.5 : 1. */
-    --ink-100: #eef4f9;
-    --ink-300: #b8cadb;
-    --ink-400: #8ea6bd; /* informational floor; 5.0:1 even on the hover surface */
-    --ink-700: #56708a; /* ~3.2:1 — disabled controls only */
-    --ink-on-accent: #05131f; /* navy text on a Sky fill */
+    /* Text ink ramp — contrast on --nv-900 (panel): 13.2 / 9.9 / 7.2 : 1. */
+    --ink-100: #f7f3df;
+    --ink-300: #c6d9cc;
+    --ink-400: #a1bbb1; /* informational floor; even on the hover surface */
+    --ink-700: #627f74; /* disabled controls only */
+    --ink-on-accent: #081e1b; /* evergreen text on mint */
 
     /* ======================================================================
    * TIER 2 — SEMANTIC ALIASES  (the only names other stylesheets may use)
@@ -98,10 +98,10 @@
     --surface-modal: var(--nv-modal);
     --surface-tray: var(--nv-tray);
     --surface-input: var(--nv-input);
-    --surface-popover: rgba(8, 30, 54, 0.97);
-    --surface-backdrop: rgba(2, 9, 16, 0.76);
+    --surface-popover: rgba(16, 45, 41, 0.97);
+    --surface-backdrop: rgba(2, 12, 10, 0.76);
     --surface-meter: var(--nv-700);
-    --surface-brand-mark: rgba(255, 255, 255, 0.92); /* light plate behind the header cogwheel */
+    --surface-brand-mark: var(--nv-950);
     /* Low-alpha white washes, collapsed from ~10 ad-hoc alphas to three steps. */
     --overlay-soft: rgba(255, 255, 255, 0.02);
     --overlay-hover: rgba(255, 255, 255, 0.04);
@@ -118,29 +118,29 @@
    * raised and input surfaces (WCAG 1.4.11). Dividers stay on --line/-strong. */
     --line-control: var(--hairline-control);
 
-    /* --- Interaction accent — brand Sky (split from status-good, item 03). ------
-   * Every rgba below is Sky #53d6ed = rgb(83, 214, 237). --- */
-    --accent: var(--brand-sky);
-    --accent-strong: var(--brand-sky-soft);
-    --accent-soft: rgba(83, 214, 237, 0.14);
-    --accent-tint: rgba(83, 214, 237, 0.07);
-    --accent-tint-strong: rgba(83, 214, 237, 0.2);
-    --accent-border: rgba(83, 214, 237, 0.45);
-    --accent-border-soft: rgba(83, 214, 237, 0.2);
-    --accent-text: var(--brand-sky-soft); /* Sky label on a tinted fill */
-    --accent-glow: rgba(83, 214, 237, 0.4);
+    /* --- Interaction accent — brand mint (split from status-good, item 03). ------
+   * Every rgba below is mint #87e0c5 = rgb(135, 224, 197). --- */
+    --accent: var(--brand-mint);
+    --accent-strong: var(--brand-mint-soft);
+    --accent-soft: rgba(135, 224, 197, 0.14);
+    --accent-tint: rgba(135, 224, 197, 0.07);
+    --accent-tint-strong: rgba(135, 224, 197, 0.2);
+    --accent-border: rgba(135, 224, 197, 0.45);
+    --accent-border-soft: rgba(135, 224, 197, 0.2);
+    --accent-text: var(--brand-mint-soft); /* mint label on a tinted fill */
+    --accent-glow: rgba(135, 224, 197, 0.4);
     --focus-ring: var(--accent);
 
     /* --- Semantic status families -----------------------------------------
    * Each family is a triplet: text / border / tint. Distinct from the
    * interaction accent by NAME and by HUE: good is brand green, the accent is
-   * Sky, so a selected row and a healthy link never read alike.
+   * mint, so a selected row and a healthy link never read alike.
    * RULE (enforced socially, documented in primitives): status is never
    * colour-alone — every status surface pairs an icon + a text label. --- */
     --status-ok-text: var(--brand-green-bright);
     --status-ok-border: rgba(147, 194, 54, 0.4);
     --status-ok-tint: rgba(147, 194, 54, 0.08);
-    --status-ok-glow: rgba(147, 194, 54, 0.4); /* healthy glow stays green, not Sky */
+    --status-ok-glow: rgba(147, 194, 54, 0.4); /* healthy glow stays green, not mint */
 
     --status-warn-text: var(--amber-400);
     --status-warn-text-dim: var(--amber-300);
@@ -159,7 +159,7 @@
     --status-stale-border: rgba(194, 163, 109, 0.4);
     --status-stale-tint: rgba(194, 163, 109, 0.07);
 
-    /* Info is violet, not blue: a blue info banner would read as the Sky accent. */
+    /* Violet keeps informational notices distinct from interactive elements. */
     --status-info-text: var(--violet-300);
     --status-info-border: rgba(184, 169, 240, 0.4);
     --status-info-tint: rgba(184, 169, 240, 0.08);
@@ -168,38 +168,38 @@
    *     offline cartographic canvas: the canvas background matches the ocean tint
    *     (see MAP_CARTOGRAPHY in domain/mapStyle.ts) and all chrome reads light on
    *     dark. Dark chip labels stay legible on the light dev basemap too. --- */
-    --map-canvas-bg: #04111c; /* ocean tint — shown before the style paints */
+    --map-canvas-bg: #061a19; /* ocean tint — shown before the style paints */
     --map-loading-from: var(--nv-900);
     --map-loading-to: var(--nv-850);
-    --map-ink: rgba(238, 244, 249, 0.85); /* light instrument ink on dark */
-    --map-ink-soft: rgba(184, 202, 219, 0.85);
-    --map-hairline: rgba(142, 166, 189, 0.45);
-    --map-scrim: rgba(3, 11, 19, 0.85);
-    --map-label-bg: rgba(5, 19, 31, 0.92);
-    --map-label-border: rgba(142, 166, 189, 0.3);
-    --map-label-text: #d3e0ec;
-    --map-label-eyebrow: var(--brand-sky-soft);
+    --map-ink: rgba(247, 243, 223, 0.85); /* light instrument ink on dark */
+    --map-ink-soft: rgba(198, 217, 204, 0.85);
+    --map-hairline: rgba(161, 187, 177, 0.45);
+    --map-scrim: rgba(3, 16, 14, 0.85);
+    --map-label-bg: rgba(8, 30, 27, 0.92);
+    --map-label-border: rgba(161, 187, 177, 0.3);
+    --map-label-text: #dce8da;
+    --map-label-eyebrow: var(--brand-mint-soft);
     --site-core: var(--brand-green-bright);
     --site-core-planned: #d0a45c;
     --site-ring: var(--ink-100);
-    --site-pulse-border: rgba(83, 214, 237, 0.45);
-    --site-pulse-fill: rgba(83, 214, 237, 0.16);
+    --site-pulse-border: rgba(135, 224, 197, 0.45);
+    --site-pulse-fill: rgba(135, 224, 197, 0.16);
     --site-planned-ring: #d2a45b;
     --site-planned-fill: #7a6037;
 
     /* --- Avatar chips (collaboration presence) --- */
     --avatar-bg: var(--nv-700);
-    --avatar-bg-lead: #1d5585;
+    --avatar-bg-lead: #245e51;
     --avatar-bg-more: var(--nv-850);
     --avatar-ring: var(--nv-header);
     --avatar-text: var(--ink-100);
 
     /* --- Controls, dividers, scrollbars (genuine one-offs) --- */
-    --control-track-off: #2b4561;
-    --control-track-on: var(--brand-sky);
+    --control-track-off: #34584f;
+    --control-track-on: var(--brand-mint);
     --control-knob: var(--ink-300);
-    --divider-solid: #143a5c;
-    --scrollbar-thumb: #24507a;
+    --divider-solid: #214b43;
+    --scrollbar-thumb: #326155;
     --hairline-white: rgba(255, 255, 255, 0.2);
 
     /* Shadow ink (colour half of box-shadows; the ready-made shadows are below). */
@@ -268,8 +268,8 @@
     --shadow: 0 14px 44px rgba(0, 0, 0, 0.34);
     --shadow-modal: 0 24px 90px rgba(0, 0, 0, 0.58);
     --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.44); /* mid elevation — popovers, palette, drawer */
-    --shadow-glow: 0 0 22px rgba(83, 214, 237, 0.18); /* interaction glow — Sky */
-    --shadow-brand-mark: 0 4px 16px rgba(0, 92, 155, 0.2); /* header brand-mark plate */
+    --shadow-glow: 0 0 22px rgba(135, 224, 197, 0.18); /* interaction glow — mint */
+    --shadow-brand-mark: 0 4px 16px rgba(12, 93, 74, 0.2); /* header brand-mark plate */
 
     /* Motion vocabulary (item 22). One easing, two durations; the entrance keyframe
    * `ax-rise` (primitives.css) fades + lifts overlays into place. The

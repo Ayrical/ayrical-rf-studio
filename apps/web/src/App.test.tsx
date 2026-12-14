@@ -188,7 +188,9 @@ describe("routing and the session gate", () => {
 
     await renderAt("/");
 
-    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("Plan the path.");
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(
+      "RF link planning for remote terrain.",
+    );
   });
 
   /** The gate is the only thing standing between an expired cookie and a blank app. */

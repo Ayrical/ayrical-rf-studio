@@ -1,11 +1,45 @@
 # Ayrical RF Studio
 
-Plan radio links on a map, inspect terrain and Fresnel clearance, and compare network scenarios.
-The web planner, command line and Model Context Protocol (MCP) server work with the same portable
-`.rfstudio` project files. You can import LINKPlanner, KML, KMZ, CSV and GeoJSON data.
+![A radio link between two forested mountain ridges at sunset](apps/web/public/ridge-link.webp)
 
-The [example catalog](packages/catalog-data/README.md) uses fictional radios, antennas, performance
-values and part numbers. Use measured or manufacturer-supplied data for engineering and purchasing.
+Plan fixed wireless networks from the command line. Calculate point-to-point link budgets,
+check Fresnel zone clearance and estimate path loss over terrain with NTIA ITM (Longley–Rice).
+Use the web planner for maps and profiles, or give an AI agent access through the local
+Model Context Protocol (MCP) server. All three use portable `.rfstudio` files.
+
+[First link budget](docs/first-link.md) · [Agent guide](docs/agent-guide.md) · [LLM index](llms.txt) · [Web planner](#run-the-web-planner) · [Self-hosting](docs/self-hosting.md)
+
+## Start with the CLI
+
+Use Node.js 22.17.1 or later in 22.x, pnpm 10.28.2, Rust 1.97.0 and a C++ compiler.
+Build from source without an account.
+
+```sh
+git clone https://github.com/Ayrical/ayrical-rf-studio.git
+cd ayrical-rf-studio
+pnpm install --frozen-lockfile
+pnpm cli:build
+node apps/cli/dist/cli.js --help
+node apps/cli/dist/cli.js rf calculate link --help --json
+```
+
+Try the [5.8 GHz worked example](docs/first-link.md) or [install `rf-studio` on your PATH](apps/cli/README.md#build-and-install).
+The [example catalog](packages/catalog-data/README.md) contains fictional equipment. Use verified
+radio and antenna specifications for engineering and purchasing.
+
+## Choose a workflow
+
+| Task | Start here |
+| --- | --- |
+| Check a path over a ridge | [Terrain profiles](docs/browser-terrain.md) and [point-to-point ITM](docs/ntia-itm-integration.md) |
+| Model rain and multipath | [Propagation and outage](docs/propagation-outage.md) |
+| Compare point-to-multipoint links | [PMP evaluation](docs/pmp-evaluation.md) |
+| Bring in an existing network | [LINKPlanner](docs/lpp-migration.md), [KML or KMZ](docs/kml-kmz-migration.md), CSV or GeoJSON |
+| Have an agent inspect a saved project | [Local MCP and CLI recipes](docs/agent-guide.md) |
+
+The area coverage preview and scalar link budget assume free space. Use terrain analysis
+to evaluate obstructions. Save and close a browser project before editing its file in the CLI,
+then reopen the updated file. The local browser keeps its own working copy.
 
 ## Run the web planner
 
@@ -27,20 +61,6 @@ Open the URL printed by Vite and choose **Open Studio**. The browser stores loca
 in its own storage. Save a project to disk before clearing site data or switching browsers.
 See the [user guide](docs/user-guide.md) for terrain sources, file formats and recovery.
 
-## Use the CLI or connect an agent
-
-With Node.js, pnpm, Rust and a C++ compiler installed, build the CLI and inspect its commands.
-
-```sh
-pnpm install --frozen-lockfile
-pnpm cli:build
-node apps/cli/dist/cli.js --help
-node apps/cli/dist/cli.js mcp --help
-```
-
-The [CLI installation guide](apps/cli/README.md#build-and-install) puts `rf-studio` on your PATH.
-The [agent guide](docs/agent-guide.md) shows how to create a project, run calculations and undo edits.
-
 ## Data and updates
 
 The local planner stores projects in the browser and in files you save. Online maps send
@@ -51,6 +71,10 @@ for read-only connections.
 
 To update a local build, check out the desired revision, reinstall dependencies with the
 frozen lockfile and rebuild. For shared installations, follow the [upgrade guide](docs/self-hosting.md#upgrade).
+
+## Design direction
+
+The [architecture review](docs/architecture-review.md) evaluates a single local workspace for the CLI, map and agents, plus an optional SPLAT! adapter. These are proposals.
 
 ## Contribute
 

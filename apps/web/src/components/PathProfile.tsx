@@ -1,5 +1,5 @@
 /**
- * The landing page's only illustration: a terrain profile with the line of sight
+ * An illustrative terrain profile with the line of sight
  * and the first Fresnel zone drawn over it, the ridge grazing the ellipse.
  *
  * It is inline SVG rather than an asset so it inherits the theme tokens, costs no

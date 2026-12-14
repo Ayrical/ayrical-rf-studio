@@ -17,6 +17,13 @@ pushing.
 
 Changes to engineering calculations require reference fixtures, explicit units, input validation, documented model limitations, and tests for boundary/error behavior. Changes to project state require an event/audit representation and a tested reversal path. New import formats require malformed-input and redaction tests.
 
+## Static project site
+
+Run `pnpm --filter @ayrical-rf/web build:site` after installing dependencies to render
+the landing page into `apps/web/dist-site/` for the GitHub Pages project path
+`/ayrical-rf-studio/`. Check the CLI and agent links with JavaScript disabled.
+This build is separate from the interactive web app and includes no project runtime.
+
 ## Developer Certificate of Origin
 
 External contributions must include a `Signed-off-by` trailer. Create the

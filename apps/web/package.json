@@ -5,6 +5,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
+    "build:site": "node scripts/build-site.mjs",
     "build": "tsc -b --force && vite build && node ../../scripts/check-production-bundle.mjs && node ../../scripts/check-production-bundle-origins.mjs dist",
     "dev": "vite",
     "test": "vitest run",
@@ -16,6 +17,7 @@
     "@ayrical-rf/cloud-api": "workspace:*",
     "@ayrical-rf/map-core": "workspace:*",
     "@ayrical-rf/project-core": "workspace:*",
+    "@fontsource-variable/fraunces": "5.3.2",
     "@fontsource-variable/ibm-plex-sans": "5.3.0",
     "@fontsource/ibm-plex-mono": "5.3.0",
     "better-auth": "^1.7.2",

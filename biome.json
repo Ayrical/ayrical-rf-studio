@@ -13,6 +13,7 @@
       "!docs/parity/evaluation-record-2.0.0.schema.json",
       "!docs/parity/pmp-fixture-input-1.0.0.schema.json",
       "!**/dist",
+      "!apps/web/dist-site",
       "!**/.wrangler",
       "!apps/mcp-server/src/agent-guide.generated.ts",
       "!**/coverage",

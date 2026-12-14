@@ -55,6 +55,9 @@ const APPROVED_INFORMATIONAL_REFERENCES = new Set([
 const APPROVED_USER_NAVIGATION = new Set([
   "https://maplibre.org/",
   "https://github.com/Ayrical/ayrical-rf-studio",
+  "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/agent-guide.md",
+  "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/first-link.md",
+  "https://github.com/Ayrical/ayrical-rf-studio/blob/main/docs/user-guide.md",
 ]);
 const INERT_CLASSIFICATIONS = new Set([
   "diagnostic-reference",

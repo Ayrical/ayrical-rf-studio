@@ -1,36 +1,22 @@
-/*
- * Ayrical RF Studio (web) — public-surface design tokens
- * ===================================================
- * The landing page, sign-in, account and OAuth approval pages. A deliberately
- * small token set that carries the same Ayrical RF Studio brand palette as the signed-in
- * app (studio/styles/tokens.css): the navy surface ramp, Sky as the interaction
- * accent, brand green reserved for "healthy / live", and IBM Plex.
- *
- * Dark only. People move from these pages straight into the planner, which is
- * dark because the map is; a light sign-in in front of it read as a second
- * product. The values mirror the planner tokens so the two never drift apart
- * visibly: --paper = --nv-950, --surface = --nv-900, ink = --ink-100/300/400.
- */
-
+/* The public site and account pages share the planner’s evergreen palette. */
 :root {
   color-scheme: dark;
 
-  --paper: #05131f;
-  --surface: #08203a;
-  --surface-sunken: #041019;
-  --ink: #eef4f9;
-  --ink-muted: #b8cadb;
-  /* Kickers and units sit at 11px: 7.5:1 on --paper, 6.5:1 on --surface. */
-  --ink-faint: #8ea6bd;
-  --hairline: rgb(142 166 189 / 18%);
-  --hairline-strong: rgb(142 166 189 / 60%);
+  --paper: #081e1b;
+  --surface: #102d29;
+  --surface-sunken: #061714;
+  --ink: #f7f3df;
+  --ink-muted: #cadbd0;
+  --ink-faint: #a5bdb1;
+  --hairline: rgb(165 189 177 / 18%);
+  --hairline-strong: rgb(165 189 177 / 60%);
 
-  /* Sky is interaction; green means "healthy / live", never "clickable". */
-  --accent: #53d6ed;
-  --accent-hover: #9ce6f5;
-  --on-accent: #05131f;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --accent: #87e0c5;
+  --accent-hover: #b5f7e4;
+  --on-accent: #081e1b;
   --good: #93c236;
-  --amber: #f0bc68;
+  --amber: #ffbc72;
   --danger: #f0a39b;
 
   --font-sans:
@@ -59,5 +45,5 @@
 
   --measure: 34rem;
   --page: 72rem;
-  --radius: 3px;
+  --radius: 6px;
 }

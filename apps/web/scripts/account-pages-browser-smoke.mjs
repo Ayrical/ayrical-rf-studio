@@ -18,11 +18,14 @@ const contentTypes = {
   ".woff2": "font/woff2",
   ".html": "text/html",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
 };
 const server = createServer(async (request, response) => {
   try {
     const path = new URL(request.url, "http://localhost").pathname;
-    const file = resolve(dist, `.${path.startsWith("/assets/") ? path : "/index.html"}`);
+    const asset =
+      path.startsWith("/assets/") || path === "/favicon.svg" || path === "/ridge-link.webp";
+    const file = resolve(dist, `.${asset ? path : "/index.html"}`);
     assert(file.startsWith(`${dist}/`));
     response.setHeader("content-type", contentTypes[extname(file)] ?? "application/octet-stream");
     // Match the existing strict auth document policy; actual server headers need integration proof.
@@ -84,6 +87,9 @@ try {
     const data = request.method() === "POST" ? request.postDataJSON() : undefined;
     if (request.method() === "POST") writes.push({ path: url.pathname, data });
     switch (url.pathname) {
+      case "/api/v1/instance":
+        body = { kind: "rfstudio-server", apiVersion: "v1" };
+        break;
       case "/api/v1/me":
         status = signedIn ? 200 : 401;
         body = signedIn
@@ -122,6 +128,11 @@ try {
   const page = await context.newPage();
   page.on("pageerror", (error) => evidence.errors.push(error.message));
   const passed = (name) => evidence.cases.push({ name, passed: true });
+  await page.goto(origin);
+  await page.getByRole("link", { name: "Sign in", exact: true }).waitFor();
+  await page.getByRole("link", { name: "Get the CLI" }).click();
+  assert.equal(new URL(page.url()).hash, "#cli");
+  passed("Hosted landing page offers sign-in and CLI instructions");
   await page.goto(`${origin}/forgot-password?redirectTo=https://untrusted.example`);
   await page.getByLabel("Email", { exact: true }).fill("unknown@example.org");
   await page.getByRole("button", { name: "Send reset link" }).click();

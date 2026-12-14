@@ -972,25 +972,49 @@
 
   .empty-panel {
     display: grid;
+    align-content: center;
     justify-items: start;
     gap: var(--space-3);
-    padding: var(--space-6);
-    border: 1px dashed var(--line-strong);
+    min-height: clamp(320px, 33vw, 440px);
+    padding: clamp(24px, 4vw, 56px);
+    border: 1px solid var(--line);
     border-radius: var(--radius-md);
+    background:
+      linear-gradient(
+        to right,
+        var(--bg),
+        color-mix(in srgb, var(--bg) 86%, transparent) 46%,
+        transparent 76%
+      ),
+      var(--panel) url("/ridge-link.webp") right 32% / cover no-repeat;
     color: var(--text-muted);
   }
 
-  .empty-panel svg {
-    color: var(--accent);
+  .empty-panel > svg {
+    color: var(--site-core-planned);
   }
 
   .empty-panel h2 {
     color: var(--text);
-    font-size: var(--text-lg);
+    font-size: var(--text-metric);
   }
 
   .empty-panel p {
-    max-width: 60ch;
+    max-width: min(42ch, 50%);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .empty-panel {
+      padding: 34vw var(--space-5) var(--space-5);
+      background:
+        linear-gradient(to bottom, transparent 16vw, var(--bg) 37vw),
+        var(--bg) url("/ridge-link.webp") right top / auto 38vw no-repeat;
+    }
+
+    .empty-panel p {
+      max-width: 48ch;
+    }
   }
 
   .empty-panel__actions {
