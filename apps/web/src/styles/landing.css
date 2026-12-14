@@ -1,3 +1,5 @@
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
 /* Public surface: landing page, sign-in, and the shell they share. */
 
 .site-header {
@@ -41,61 +43,225 @@
   color: var(--ink);
 }
 
-/* ---- hero --------------------------------------------------------------- */
-
-.hero {
-  padding-block: clamp(var(--space-7), 9vw, var(--space-9)) var(--space-7);
+.field-guide {
+  --page: 76rem;
 }
-
-.hero__title {
-  max-width: 16ch;
-  margin-block: var(--space-4) var(--space-5);
-  font-size: var(--text-display);
+.field-guide .site-header,
+.field-guide .page {
+  width: min(88%, var(--page));
+}
+.site-header {
+  padding-block: 1.1rem;
+}
+.site-header .brand-mark {
+  width: 40px;
+  height: 40px;
+}
+.site-header .wordmark-text {
+  font-size: 1.24rem;
+}
+.field-guide nav,
+.field-guide nav a,
+.field-link,
+.field-terminal .kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.field-guide nav {
+  gap: clamp(1rem, 2.6vw, 2.5rem);
   font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
 }
-
-/* The second line drops to the muted ink: one headline, two registers — the
- * claim and its consequence — without a second type size. */
+.field-guide nav a {
+  color: var(--ink);
+}
+.field-guide nav a:hover {
+  color: var(--accent);
+}
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, 44vw, 54rem);
+  padding-block: 4.5rem;
+  background:
+    linear-gradient(90deg, rgb(4 24 21 / 85%), rgb(4 24 21 / 60%) 34%, transparent 61%),
+    url("/ridge-link.webp") 72% center / cover;
+  border-block: 1px solid var(--hairline);
+}
+.hero__title {
+  margin-block: 1.25rem;
+  font: 470 clamp(3.25rem, 5.5vw, 5rem) / 1.04 var(--font-display);
+  letter-spacing: -0.047em;
+}
 .hero__title em {
   display: block;
-  font-style: normal;
-  color: var(--ink-faint);
+  color: var(--amber);
+  font-weight: 400;
 }
-
+.hero .kicker,
+.chapter .kicker {
+  color: var(--accent);
+}
+.hero .lede {
+  color: var(--ink);
+  max-width: min(28rem, 46%);
+  font-size: 1.13rem;
+  line-height: 1.55;
+}
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+.hero__actions .button {
+  font-size: var(--text-base);
+  padding: 0.75rem 1.35rem;
+}
+.hero__actions .button:first-child {
+  background: var(--amber);
+}
+.hero__actions .button:first-child:hover {
+  background: var(--ink);
+}
+.hero__actions .button--quiet {
+  background: rgb(4 24 21 / 65%);
+}
+.hero__actions .button--quiet:hover {
+  background: var(--surface);
+}
+.chapter {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 8%;
   align-items: center;
-  gap: var(--space-4);
-  margin-top: var(--space-6);
+  padding-block: clamp(3rem, 5.6vw, 5rem);
+  border-bottom: 1px solid var(--hairline);
 }
-
-/* Reserves the row while the origin is identified, so the hero does not jump. */
-.hero__actions[aria-busy="true"] {
-  min-height: 2.75rem;
+.chapter h2 {
+  margin-block: 0.8rem 1rem;
+  font: 460 clamp(2rem, 2.9vw, 2.65rem) / 1.1 var(--font-display);
+  letter-spacing: -0.035em;
 }
-
-.hero__note {
-  font-size: var(--text-sm);
-  color: var(--ink-faint);
+.chapter p:not(.kicker) {
+  color: var(--ink-muted);
+  font-size: 1.025rem;
+  max-width: 50ch;
+  text-wrap: pretty;
 }
-
-/* ---- path-profile figure ------------------------------------------------ */
-
-/*
- * The only illustration on the page, and it is the product's own subject: a
- * terrain profile with the line of sight and the first Fresnel zone over it.
- * Drawn in markup rather than shipped as an image so it inherits the theme.
- */
-.profile {
-  margin-top: clamp(var(--space-7), 8vw, var(--space-8));
-  border-top: 1px solid var(--hairline);
-  padding-top: var(--space-4);
+.field-link {
+  margin-top: 1.3rem;
+  font-weight: 550;
+  width: fit-content;
 }
-
+.field-link:hover {
+  text-decoration: underline;
+}
+.field-terminal {
+  min-width: 0;
+  background: var(--surface-sunken);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.field-terminal .kicker {
+  padding: 0.85rem 1.45rem;
+  color: var(--ink-muted);
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+.field-terminal svg {
+  color: var(--amber);
+}
+.field-terminal pre {
+  padding: 1.35rem 1.45rem;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.field-terminal code {
+  font: 400 clamp(0.81rem, 1.12vw, 1rem) / 2 var(--font-mono);
+}
+.field-terminal pre::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+@media (width < 58rem) {
+  .hero {
+    background-position: 77% center;
+    min-height: 30rem;
+  }
+  .hero__title {
+    font-size: 5.7vw;
+  }
+  .chapter {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .chapter p:not(.kicker) {
+    max-width: unset;
+  }
+}
+@media (width < 46rem) {
+  .field-guide .site-header,
+  .field-guide .page {
+    width: 90%;
+  }
+  .field-guide nav .guide-nav,
+  .field-guide nav a span {
+    display: none;
+  }
+  .site-header .wordmark-text {
+    font-size: 1rem;
+  }
+  .site-header .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .site-header .wordmark {
+    gap: 0.45rem;
+  }
+  .field-guide nav .button {
+    padding: 0.42rem 0.65rem;
+  }
+  .hero {
+    padding-block: 2.4rem 59vw;
+    background:
+      linear-gradient(to top, transparent 42vw, var(--paper) 66vw),
+      url("/ridge-link.webp") right bottom / auto 66vw no-repeat;
+  }
+  .hero__title {
+    font-size: clamp(2rem, 10.3vw, 4rem);
+  }
+  .hero .lede {
+    max-width: 31rem;
+    font-size: 1rem;
+  }
+  .hero__actions {
+    gap: 0.6rem;
+    margin-top: 1.35rem;
+  }
+  .hero__actions .button {
+    padding: 0.66rem 0.94rem;
+    font-size: 0.88rem;
+  }
+  .field-terminal pre {
+    padding: 1rem;
+  }
+}
+@media (width < 23rem) {
+  .field-guide nav {
+    gap: 0.45rem;
+  }
+  .field-guide nav .button {
+    padding: 0.38rem;
+  }
+  .hero__actions .button {
+    padding: 0.65rem;
+    font-size: 0.81rem;
+  }
+}
 .profile svg {
   display: block;
   width: 100%;
@@ -138,118 +304,6 @@
 .key--fresnel::before {
   border-top-style: dashed;
   border-top-color: color-mix(in srgb, var(--accent) 50%, transparent);
-}
-
-/* ---- pillars --------------------------------------------------- */
-
-.pillars {
-  display: grid;
-  gap: var(--space-6);
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  padding-block: var(--space-8);
-}
-
-.pillar {
-  border-top: 1px solid var(--hairline-strong);
-}
-
-.pillar h2 {
-  margin-block: var(--space-4) var(--space-2);
-  font-size: var(--text-md);
-  font-weight: 550;
-  letter-spacing: -0.01em;
-}
-
-.pillar p {
-  color: var(--ink-muted);
-  text-wrap: pretty;
-}
-
-/* ---- datasheet ---------------------------------------------------------- */
-
-.spec {
-  padding-block: var(--space-7) var(--space-8);
-  border-top: 1px solid var(--hairline);
-}
-
-.spec h2 {
-  margin-bottom: var(--space-6);
-  font-size: var(--text-lg);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.spec > p {
-  margin-bottom: var(--space-5);
-  color: var(--ink-muted);
-}
-
-.spec__list {
-  display: grid;
-  grid-template-columns: minmax(9rem, 14rem) 1fr;
-}
-
-.spec__list > dt {
-  padding-block: var(--space-4);
-  border-top: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.spec__list > dd {
-  /* Capped so the description column keeps a readable measure on a wide screen
-   * instead of running the full page width. */
-  max-width: 46rem;
-  padding-block: var(--space-4);
-  padding-left: var(--space-5);
-  border-top: 1px solid var(--hairline);
-  color: var(--ink-muted);
-  text-wrap: pretty;
-}
-
-.spec__list code {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--ink);
-  overflow-wrap: anywhere;
-}
-
-@media (width < 40rem) {
-  .spec__list {
-    grid-template-columns: 1fr;
-  }
-
-  .spec__list > dt {
-    padding-bottom: 0;
-  }
-
-  .spec__list > dd {
-    padding-top: var(--space-1);
-    padding-left: 0;
-    border-top: 0;
-  }
-}
-
-/* ---- closing + footer --------------------------------------------------- */
-
-.closing {
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--hairline);
-}
-
-.closing h2 {
-  max-width: 20ch;
-  font-size: var(--text-xl);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-}
-
-.closing p {
-  margin-block: var(--space-4) var(--space-6);
 }
 
 .site-footer {

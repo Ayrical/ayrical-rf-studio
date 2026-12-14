@@ -45,11 +45,8 @@ export const BASEMAP_PROVENANCE: Record<
 /**
  * Dark cartographic palette for the offline engineering canvas.
  *
- * These are CARTOGRAPHY colours, not chrome — they live here (a .ts module, not
- * a stylesheet) so they sit outside the token checker, but they are tuned to sit
- * quietly beneath the token-driven UI: the ocean reads a touch darker than the
- * app background (--nv-950 #05131f), land a step above it (toward --nv-900), and
- * every line is a blue-gray hairline. Nothing competes with the status marks.
+ * The ocean is darker than the app background and the land is closer to the
+ * panel surface. Muted coastlines keep status marks in the foreground.
  *
  * MapLibre renders symbol (text) layers from SDF glyph PBFs fetched over the
  * network, which the offline/CSP contract forbids — so this style carries NO
@@ -57,22 +54,20 @@ export const BASEMAP_PROVENANCE: Record<
  * graticule edge labels render as DOM overlays instead.
  */
 export const MAP_CARTOGRAPHY = {
-  ocean: "#04111c",
-  land: "#0a1b2c",
-  coastline: "#26405a",
-  water: "#061727",
-  boundary: "#3c5673",
-  subnationalBoundary: "#22384f",
-  place: "#4e6883",
-  placeStroke: "#06121e",
-  graticule: "#8ea6bd",
+  ocean: "#061a19",
+  land: "#142f28",
+  coastline: "#365a4f",
+  water: "#0b2221",
+  boundary: "#507065",
+  subnationalBoundary: "#2e4b42",
+  place: "#658678",
+  placeStroke: "#061a19",
+  graticule: "#a1bbb1",
 } as const;
 
 /**
- * Colours for the planned-network overlay (links). Mirrors the token palette so
- * the map speaks the same status language as the rest of the UI: brand green =
- * healthy, amber = warning, pale blue-gray = draft, Sky = selection. Selection
- * is Sky, never green, so a selected link and a healthy one cannot read alike.
+ * MapLibre paint takes literal colours. Keep link and marker selection in
+ * sync with the mint interaction accent, distinct from lime healthy links.
  * Every line sits on a dark casing, which keeps it legible over satellite
  * imagery as well as the dark canvas. (Kept here, out of CSS, because MapLibre
  * paint takes literals, not `var()`.)
@@ -80,20 +75,20 @@ export const MAP_CARTOGRAPHY = {
 export const NETWORK_LINK_COLORS = {
   healthy: "#93c236", // --brand-green-bright (--status-ok-text)
   warning: "#f0bc68", // --amber-400
-  draft: "#c3d2e1", // pale blue-gray ink (quiet default)
-  selected: "#53d6ed", // --brand-sky (interaction accent)
-  casing: "#03101b", // near --nv-950, a dark shadow under every line
+  draft: "#d4e1d8", // pale sage ink (quiet default)
+  selected: "#87e0c5", // --brand-mint (interaction accent)
+  casing: "#031310", // near --nv-950, a dark shadow under every line
 } as const;
 
 /** Site marker colours; the same rules as links. Existing sites carry status-good. */
 export const SITE_MARKER_COLORS = {
   existing: "#93c236", // --site-core
   planned: "#d0a45c", // --site-core-planned
-  stroke: "rgba(3, 16, 27, 0.82)", // dark keyline under every dot
-  selection: "#53d6ed", // --brand-sky
-  selectionFill: "rgba(83, 214, 237, 0.2)",
-  clusterFill: "rgba(6, 24, 42, 0.92)",
-  clusterStroke: "#53d6ed",
+  stroke: "rgba(3, 19, 16, 0.82)", // dark keyline under every dot
+  selection: "#87e0c5", // --brand-mint
+  selectionFill: "rgba(135, 224, 197, 0.2)",
+  clusterFill: "rgba(8, 30, 27, 0.92)",
+  clusterStroke: "#87e0c5",
 } as const;
 
 const GRATICULE_SOURCE = "graticule" as const;

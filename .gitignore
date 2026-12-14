@@ -4,6 +4,7 @@
 !.env.example
 node_modules/
 dist/
+/apps/web/dist-site/
 coverage/
 target/
 apps/cli/native/

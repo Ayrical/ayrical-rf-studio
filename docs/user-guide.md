@@ -106,7 +106,7 @@ redaction profile before sharing.
 
 Connect Claude Code, Codex, Claude Desktop, or another assistant to a project through the local MCP
 server or CLI commands. See the [agent guide](agent-guide.md) and [CLI setup](../apps/cli/README.md). The assistant can also create the project from a data file you already have, so this works
-before you have a project at all. A writable connection works in its own scenario by default.
+before you have a project at all. For a writable local MCP connection, set `--scenario-mode branch` to isolate edits in a separate scenario.
 
 On a server, the planner's **Settings** dialog shows the hosted MCP endpoint for the open cloud
 project. In local mode there is no hosted endpoint: save the project and point the local MCP server
